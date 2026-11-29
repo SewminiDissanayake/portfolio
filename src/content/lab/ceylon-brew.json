@@ -1,0 +1,41 @@
+{
+  "order": 1,
+  "type": "rebranding",
+  "title": "Ceylon Brew — Rebrand",
+  "year": 2026,
+  "module": "Year 2 · Brand Identity",
+  "role": "Brand designer",
+  "summary": "A tired café logo turned into a calm, premium identity inspired by hill-country tea estates. (Sample project: replace.)",
+  "image": "/lab/brand-new.webp",
+  "brand": {
+    "before": "/lab/brand-old.webp",
+    "after": "/lab/brand-new.webp",
+    "colors": [
+      {
+        "name": "Estate Green",
+        "hex": "#1F3A2E"
+      },
+      {
+        "name": "Tea Gold",
+        "hex": "#E8BE78"
+      },
+      {
+        "name": "Clay",
+        "hex": "#C45C3C"
+      },
+      {
+        "name": "Milk",
+        "hex": "#F4ECDF"
+      }
+    ],
+    "fonts": [
+      "Inter Extra Bold",
+      "Cormorant Garamond"
+    ],
+    "mockups": [
+      "/lab/brand-mock-01.webp",
+      "/lab/brand-mock-02.webp",
+      "/lab/brand-mock-03.webp"
+    ]
+  }
+}

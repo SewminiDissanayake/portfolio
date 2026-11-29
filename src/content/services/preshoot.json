@@ -1,0 +1,28 @@
+{
+  "order": 2,
+  "name": "Pre-shoot",
+  "tagline": "Before the big day — relaxed and real.",
+  "image": "/work/sample-wedding-3.webp",
+  "price": 35000,
+  "hours": "3–4 hours",
+  "delivery": "2 weeks",
+  "includes": [
+    "One location",
+    "80+ edited photos",
+    "Short reel (30–60 s)"
+  ],
+  "addons": [
+    {
+      "name": "Drone shots",
+      "price": 10000
+    },
+    {
+      "name": "Extra location",
+      "price": 8000
+    },
+    {
+      "name": "Cinematic film (2 min)",
+      "price": 15000
+    }
+  ]
+}

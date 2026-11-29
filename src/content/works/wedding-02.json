@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "title": "Golden Hour Vows",
+  "category": "Weddings",
+  "location": "Colombo",
+  "year": 2025,
+  "role": "Photography",
+  "image": "/work/sample-wedding-3.webp",
+  "layout": "collage",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/sample-wedding-1.webp",
+    "/work/sample-wedding-2.webp",
+    "/work/sample-wedding-3.webp",
+    "/work/sample-wedding-4.webp"
+  ]
+}

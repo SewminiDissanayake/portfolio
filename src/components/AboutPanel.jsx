@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { ABOUT } from '../data/about'
 import { WHATSAPP } from '../data/services'
 
@@ -90,7 +91,7 @@ export default function AboutPanel({ open, onClose }) {
         ref={scroller}
         role="dialog"
         aria-modal="true"
-        aria-label="About Kulara"
+        aria-label={`About ${PAGES.firstName}`}
         className={`absolute inset-y-0 right-0 w-full max-w-2xl overflow-y-auto bg-paper text-fg shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-fg/10 bg-paper/90 px-6 py-4 font-mono text-[11px] tracking-[0.25em] backdrop-blur md:px-10">
@@ -103,11 +104,11 @@ export default function AboutPanel({ open, onClose }) {
           <div className="grid items-end gap-6 sm:grid-cols-[1fr_auto]">
             <div className="pb-10">
               <h2 className="text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] md:text-6xl">
-                Hi, I'm <span className="font-display font-medium italic text-accent">Kulara.</span>
+                Hi, I'm <span className="font-display font-medium italic text-accent">{PAGES.firstName}.</span>
               </h2>
               <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-fg/60">VIDEOGRAPHER · PHOTOGRAPHER · EDITOR</p>
             </div>
-            <img src={`${base}${ABOUT.photo}`} alt="Kulara Ramanayake" className="mx-auto h-72 w-auto object-contain sm:h-80" />
+            <img src={`${base}${ABOUT.photo}`} alt={PAGES.name} className="mx-auto h-72 w-auto object-contain sm:h-80" />
           </div>
         </div>
 

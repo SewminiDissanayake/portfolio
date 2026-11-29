@@ -1,0 +1,28 @@
+{
+  "order": 4,
+  "name": "Promos & reels",
+  "tagline": "Content that sells — for your business.",
+  "image": "/media/reel-01.webp",
+  "price": 20000,
+  "hours": "Half day",
+  "delivery": "5–7 days",
+  "includes": [
+    "Concept + script",
+    "1 promo video (30–60 s)",
+    "Vertical + square versions"
+  ],
+  "addons": [
+    {
+      "name": "3 extra reels",
+      "price": 12000
+    },
+    {
+      "name": "Product photos (20)",
+      "price": 8000
+    },
+    {
+      "name": "Drone shots",
+      "price": 10000
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "order": 5,
+  "type": "animation",
+  "title": "2D Character Loop",
+  "year": 2026,
+  "module": "Year 2 · Animation",
+  "role": "Animator",
+  "summary": "A looping walk cycle with hand-drawn timing. (Sample: replace.)",
+  "image": "/lab/anim-01.webp"
+}

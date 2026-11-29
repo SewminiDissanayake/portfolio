@@ -1,6 +1,7 @@
+import { PAGES } from '../data/pages'
 // A quiet text ticker along the bottom of the hero.
 // The list is repeated so the loop has no gap.
-const ITEMS = ['WEDDINGS', 'PRE-SHOOTS', 'EVENTS', 'PHOTOSHOOTS', 'AERIAL', 'NATURE']
+const ITEMS = PAGES.hero.ticker?.length ? PAGES.hero.ticker : ['WEDDINGS']
 
 export default function FilmStrip() {
   const row = [...ITEMS, ...ITEMS]

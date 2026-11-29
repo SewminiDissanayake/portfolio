@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { SERVICES, STEPS, WHATSAPP } from '../data/services'
 import Magnetic from './Magnetic'
 
@@ -59,7 +60,7 @@ export default function Services() {
   // WhatsApp message with everything they picked
   const chosen = s.addons.filter((a) => picked.has(a.id)).map((a) => a.name)
   const msg = [
-    `Hi Kulara! I saw your portfolio 👋`,
+    PAGES.whatsappGreeting,
     `I'm interested in: *${s.name}*`,
     chosen.length ? `Add-ons: ${chosen.join(', ')}` : null,
     hasPrice ? `Estimate on the site: ${lkr(s.price + addonTotal)}` : null,
@@ -79,20 +80,20 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="relative overflow-hidden bg-[#2a120a] text-paper">
-      <div className="px-6 py-24 md:px-12 md:py-32" style={{ '--color-paper': '#f4ecdf', '--color-accent': '#e0864e' }}>
+    <section id="services" className="relative overflow-hidden border-t border-[#2a120a]/10 bg-[#efe5d3]">
+      <div className="px-6 py-24 text-paper md:px-12 md:py-32" style={{ '--color-paper': '#2a120a', '--color-accent': '#b0532a' }}>
         {/* heading */}
         <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-              <span className="h-2 w-2 rounded-full bg-accent" /> 06 — OUR SERVICES
+              <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.services.eyebrow}
             </p>
             <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-              What I can <em className="font-display font-medium italic text-accent">shoot for you.</em>
+              {PAGES.services.title} <em className="font-display font-medium italic text-accent">{PAGES.services.italic}</em>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-paper/60 md:col-span-4 md:justify-self-end">
-            Pick a service, add what you need, and send it straight to my WhatsApp — I'll reply with a plan.
+            {PAGES.services.intro}
           </p>
         </div>
 
@@ -151,7 +152,7 @@ export default function Services() {
                       key={a.id}
                       onClick={() => toggle(a.id)}
                       aria-pressed={on}
-                      className={`rounded-full border px-4 py-2 text-xs transition-all duration-300 ${on ? 'border-accent bg-accent text-[#2a120a]' : 'border-paper/25 text-paper/80 hover:border-paper/60'}`}
+                      className={`rounded-full border px-4 py-2 text-xs transition-all duration-300 ${on ? 'border-accent bg-accent text-white' : 'border-paper/25 text-paper/80 hover:border-paper/60'}`}
                     >
                       {on ? '✓ ' : '+ '}
                       {a.name}
@@ -163,10 +164,10 @@ export default function Services() {
 
               {/* estimate */}
               <div className="mt-auto pt-8">
-                <div className="rounded-sm border border-paper/15 bg-black/20 p-5">
+                <div className="rounded-sm border border-paper/10 bg-white/60 p-5 shadow-[0_20px_40px_-25px_rgba(42,18,10,0.4)]">
                   <p className="font-mono text-[10px] tracking-[0.3em] text-paper/50">{hasPrice ? 'YOUR ESTIMATE · FROM' : 'PRICE'}</p>
                   <p className="mt-2 text-4xl font-extrabold tracking-[-0.03em] tabular-nums md:text-5xl">{hasPrice ? lkr(total) : 'On request'}</p>
-                  <p className="mt-2 text-xs text-paper/45">Final price depends on date, location and travel.</p>
+                  <p className="mt-2 text-xs text-paper/45">{PAGES.services.priceNote}</p>
                   <Magnetic strength={0.15} className="mt-5 block w-full">
                     <a
                       href={waLink}
@@ -196,7 +197,7 @@ export default function Services() {
                 className={`relative transition-all duration-700 ${stepsIn ? 'opacity-100' : 'translate-y-6 opacity-0'}`}
                 style={{ transitionDelay: `${300 + i * 300}ms` }}
               >
-                <span className="relative grid h-10 w-10 place-items-center rounded-full border border-accent bg-[#2a120a] font-mono text-[11px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span className="relative grid h-10 w-10 place-items-center rounded-full border border-accent bg-[#efe5d3] font-mono text-[11px] text-accent">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">{st.title}</h3>
                 <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-paper/60">{st.text}</p>
               </div>

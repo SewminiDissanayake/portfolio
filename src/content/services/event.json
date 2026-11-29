@@ -1,0 +1,28 @@
+{
+  "order": 3,
+  "name": "Events & parties",
+  "tagline": "Batch parties, functions, school events.",
+  "image": "/work/event-01.webp",
+  "price": 25000,
+  "hours": "Up to 5 hours",
+  "delivery": "1–2 weeks",
+  "includes": [
+    "Event photography",
+    "150+ edited photos",
+    "Online gallery"
+  ],
+  "addons": [
+    {
+      "name": "Event highlight video",
+      "price": 15000
+    },
+    {
+      "name": "3 social media reels",
+      "price": 9000
+    },
+    {
+      "name": "Drone shots",
+      "price": 10000
+    }
+  ]
+}

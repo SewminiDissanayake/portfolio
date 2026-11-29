@@ -1,0 +1,20 @@
+{
+  "order": 7,
+  "title": "Coastline",
+  "category": "Aerial",
+  "location": "Mirissa",
+  "year": 2025,
+  "role": "Drone pilot",
+  "altitude": 90,
+  "image": "/work/aerial-02.webp",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/aerial-02-01.webp",
+    "/work/aerial-02-02.webp",
+    "/work/aerial-02-03.webp",
+    "/work/aerial-02-04.webp",
+    "/work/aerial-02-05.webp"
+  ],
+  "lat": 5.9483,
+  "lng": 80.4565
+}

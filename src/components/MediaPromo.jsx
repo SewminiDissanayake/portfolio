@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { MEDIA_UNIT, PROMOTIONS } from '../data/media'
 import Magnetic from './Magnetic'
 
@@ -113,7 +114,7 @@ function ControlRoom() {
           <p className="font-mono text-[11px] tracking-[0.3em] text-accent">{m.school.toUpperCase()} · {m.years}</p>
           <h3 className="mt-3 text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-6xl">{m.name}</h3>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-paper/60">
-            One of the most followed school media units in Sri Lanka. Kulara leads <span className="text-paper">{m.role.toLowerCase()}</span> — covering every big moment of school life, live.
+            {PAGES.media.unitIntro}
           </p>
         </div>
         <div className="md:col-span-4 md:text-right">
@@ -218,7 +219,7 @@ function ControlRoom() {
           <figure className="award-badge relative mx-auto w-full max-w-sm md:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-paper/5 p-2 ring-1 ring-accent/40">
               {m.award.photo ? (
-                <img src={`${base}${m.award.photo}`} alt={`Kulara with the ${m.award.title}`} className="h-full w-full object-cover" />
+                <img src={`${base}${m.award.photo}`} alt={`${PAGES.firstName} with the ${m.award.title}`} className="h-full w-full object-cover" />
               ) : (
                 <div className="grid h-full w-full place-items-center border border-dashed border-paper/25 text-center">
                   <div>
@@ -350,7 +351,7 @@ function ReelsWall() {
                         <span key={active} className="reel-progress block h-full bg-white" />
                       </div>
                       <div className="absolute bottom-4 left-3 right-10 text-left text-white">
-                        <p className="text-xs font-bold">@kulara.visuals</p>
+                        <p className="text-xs font-bold">{PAGES.instagramHandle}</p>
                         <p className="mt-0.5 text-[11px] text-white/80">{r.client} · {r.type}</p>
                       </div>
                       <div className="absolute bottom-4 right-3 flex flex-col items-center gap-3 text-white">
@@ -409,7 +410,7 @@ function BeforeAfter() {
         <img src={`${base}${ba.after}`} alt="After edit" className="absolute inset-0 h-full w-full object-cover" draggable="false" />
         <img src={`${base}${ba.before}`} alt="Before edit" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} draggable="false" />
         <span className="absolute left-4 top-4 rounded-sm bg-black/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white">RAW</span>
-        <span className="absolute right-4 top-4 rounded-sm bg-accent px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white">KULARA'S EDIT</span>
+        <span className="absolute right-4 top-4 rounded-sm bg-accent px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white">{PAGES.firstName.toUpperCase()}'S EDIT</span>
         <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}>
           <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm text-black shadow-lg">↔</span>
         </div>
@@ -425,16 +426,16 @@ function Promotions() {
     <div>
       <div className="mb-6 max-w-2xl">
         <h3 className="text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-6xl">
-          Promos that <em className="font-display font-medium italic text-accent">move people.</em>
+          {PAGES.media.promoTitle} <em className="font-display font-medium italic text-accent">{PAGES.media.promoItalic}</em>
         </h3>
-        <p className="mt-4 text-sm leading-relaxed text-paper/60">Reels, launch videos and product shoots for local businesses — made to stop the scroll.</p>
+        <p className="mt-4 text-sm leading-relaxed text-paper/60">{PAGES.media.promoIntro}</p>
       </div>
 
       <ReelsWall />
 
       {/* clients strip */}
       <div className="mt-16 overflow-hidden border-y border-paper/10 py-6">
-        <p className="mb-4 font-mono text-[10px] tracking-[0.3em] text-paper/45">BRANDS I'VE WORKED WITH</p>
+        <p className="mb-4 font-mono text-[10px] tracking-[0.3em] text-paper/45">{PAGES.media.brandsLabel}</p>
         <div className="film-track flex w-max gap-14">
           {[...clients, ...clients, ...clients, ...clients].map((c, i) => (
             <span key={i} className="whitespace-nowrap font-display text-3xl italic text-paper/70">{c}</span>
@@ -447,7 +448,7 @@ function Promotions() {
       </div>
 
       <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-paper/10 pt-10">
-        <p className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">Need a promo for your business?</p>
+        <p className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">{PAGES.media.promoCta}</p>
         <Magnetic>
           <a href="#contact" className="inline-block rounded-full bg-accent px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-white hover:bg-paper hover:text-[#120d0b]">
             LET'S TALK →
@@ -467,10 +468,10 @@ export default function MediaPromo() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
           <div>
             <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-              <span className="h-2 w-2 rounded-full bg-accent" /> 04 — MEDIA & PROMOTIONS
+              <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.media.eyebrow}
             </p>
             <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-              Behind the <em className="font-display font-medium italic text-accent">broadcast.</em>
+              {PAGES.media.title} <em className="font-display font-medium italic text-accent">{PAGES.media.italic}</em>
             </h2>
           </div>
           {/* tabs */}

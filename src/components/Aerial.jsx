@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { WORKS } from '../data/works'
 import { MAP, OUTLINE, toXY } from '../data/sriLanka'
 import EventStory from './EventStory'
@@ -65,13 +66,13 @@ export default function Aerial() {
         {/* ── left: text, flight list, telemetry, preview */}
         <div className="md:col-span-5">
           <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> 03 — FROM ABOVE
+            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.aerial.eyebrow}
           </p>
           <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            The island, <em className="font-display font-medium italic text-accent">from above.</em>
+            {PAGES.aerial.title} <em className="font-display font-medium italic text-accent">{PAGES.aerial.italic}</em>
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/60">
-            Drone flights across Sri Lanka — pick a point on the map to see what the camera saw.
+            {PAGES.aerial.intro}
           </p>
 
           {/* flight log */}

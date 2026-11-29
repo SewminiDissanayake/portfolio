@@ -1,0 +1,17 @@
+{
+  "order": 8,
+  "title": "Quiet Forest",
+  "category": "Nature",
+  "location": "Sinharaja",
+  "year": 2024,
+  "role": "Photography",
+  "image": "/work/nature-02.webp",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/nature-02-01.webp",
+    "/work/nature-02-02.webp",
+    "/work/nature-02-03.webp",
+    "/work/nature-02-04.webp",
+    "/work/nature-02-05.webp"
+  ]
+}

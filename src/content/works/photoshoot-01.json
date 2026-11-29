@@ -1,0 +1,17 @@
+{
+  "order": 11,
+  "title": "Studio Portraits",
+  "category": "Photoshoots",
+  "location": "Matale",
+  "year": 2026,
+  "role": "Portrait session",
+  "image": "/work/photoshoot-01.webp",
+  "layout": "magazine",
+  "story": "Placeholder story — replace with a few words about this shoot.",
+  "photos": [
+    "/work/photoshoot-01-01.webp",
+    "/work/photoshoot-01-02.webp",
+    "/work/photoshoot-01-03.webp",
+    "/work/photoshoot-01-04.webp"
+  ]
+}

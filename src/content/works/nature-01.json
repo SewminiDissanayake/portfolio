@@ -1,0 +1,17 @@
+{
+  "order": 4,
+  "title": "Morning Mist",
+  "category": "Nature",
+  "location": "Riverston",
+  "year": 2025,
+  "role": "Photography",
+  "image": "/work/nature-01.webp",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/nature-01-01.webp",
+    "/work/nature-01-02.webp",
+    "/work/nature-01-03.webp",
+    "/work/nature-01-04.webp",
+    "/work/nature-01-05.webp"
+  ]
+}

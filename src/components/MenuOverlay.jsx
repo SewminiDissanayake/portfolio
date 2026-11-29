@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { CONTACT } from '../data/contact'
 import { WHATSAPP } from '../data/services'
 
@@ -13,7 +14,7 @@ const LINKS = [
   { no: '05', label: 'The Lab', id: 'lab', note: 'University projects', img: 'lab/brand-mock-01.webp' },
   { no: '06', label: 'Services', id: 'services', note: 'Packages & booking', img: 'work/photoshoot-01.webp' },
   { no: '07', label: 'Contact', id: 'contact', note: "Let's talk", img: 'work/nature-01.webp' },
-  { no: '✦', label: 'My Story', id: 'story', note: 'About Kulara', img: 'photo2-graded.webp' },
+  { no: '✦', label: 'My Story', id: 'story', note: `About ${PAGES.firstName}`, img: PAGES.hero.photoGraded },
 ]
 
 function useColomboTime() {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { LAB, LAB_TYPES, STUDY } from '../data/lab'
 import Magnetic from './Magnetic'
 
@@ -269,13 +270,13 @@ export default function Lab() {
       <div className="mb-12 grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
           <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-fg/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> 05 — THE LAB
+            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.lab.eyebrow}
           </p>
           <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            Still learning, <em className="font-display font-medium italic text-accent">always making.</em>
+            {PAGES.lab.title} <em className="font-display font-medium italic text-accent">{PAGES.lab.italic}</em>
           </h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-fg/65">
-            Rebrands, short films, video and animation from my degree — the place where I try new things before taking them to clients.
+            {PAGES.lab.intro}
           </p>
         </div>
         {/* currently studying badge */}
@@ -321,7 +322,7 @@ export default function Lab() {
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> IN PROGRESS
           </p>
           <div>
-            <p className="font-display text-4xl italic leading-tight md:text-5xl">Next experiment loading…</p>
+            <p className="font-display text-4xl italic leading-tight md:text-5xl">{PAGES.lab.nextTitle}</p>
             <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-fg/10">
               <span className="lab-loading block h-full w-1/3 rounded-full bg-accent" />
             </div>

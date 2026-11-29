@@ -1,0 +1,33 @@
+{
+  "order": 1,
+  "name": "Wedding",
+  "tagline": "The whole day, told like a film.",
+  "image": "/work/sample-wedding-1.webp",
+  "price": 85000,
+  "hours": "Full day",
+  "delivery": "4–6 weeks",
+  "includes": [
+    "Photography — full day",
+    "300+ edited photos",
+    "Highlight film (3–5 min)",
+    "Online gallery"
+  ],
+  "addons": [
+    {
+      "name": "Drone coverage",
+      "price": 15000
+    },
+    {
+      "name": "Printed album",
+      "price": 25000
+    },
+    {
+      "name": "Same-day edit video",
+      "price": 30000
+    },
+    {
+      "name": "Second shooter",
+      "price": 20000
+    }
+  ]
+}

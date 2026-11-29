@@ -1,0 +1,19 @@
+{
+  "order": 12,
+  "title": "Lion Rock at Dawn",
+  "category": "Aerial",
+  "location": "Sigiriya",
+  "year": 2026,
+  "role": "Drone pilot & edit",
+  "altitude": 110,
+  "image": "/work/aerial-03.webp",
+  "story": "Placeholder story — replace with a few words about this flight.",
+  "photos": [
+    "/work/aerial-03-01.webp",
+    "/work/aerial-03-02.webp",
+    "/work/aerial-03-03.webp",
+    "/work/aerial-03-04.webp"
+  ],
+  "lat": 7.957,
+  "lng": 80.7603
+}

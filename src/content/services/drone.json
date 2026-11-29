@@ -1,0 +1,24 @@
+{
+  "order": 5,
+  "name": "Drone / aerial",
+  "tagline": "Hotels, land, events — from above.",
+  "image": "/work/aerial-03.webp",
+  "price": 15000,
+  "hours": "2 hours",
+  "delivery": "1 week",
+  "includes": [
+    "4K aerial video",
+    "20 aerial photos",
+    "Licensed pilot flight"
+  ],
+  "addons": [
+    {
+      "name": "Edited aerial film",
+      "price": 10000
+    },
+    {
+      "name": "Extra location",
+      "price": 7000
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import Magnetic from './Magnetic'
 import FilmStrip from './FilmStrip'
 import AboutPanel from './AboutPanel'
@@ -7,7 +8,8 @@ import MenuOverlay from './MenuOverlay'
 const base = import.meta.env.BASE_URL
 
 // His hero photo (has a RAW and a GRADED version in /public)
-const PHOTO = { file: 'photo2', size: 'h-[41vh] md:h-[86vh]' }
+const PHOTO = { size: 'h-[41vh] md:h-[86vh]' }
+const H = PAGES.hero
 
 // Running camera timecode: HH:MM:SS:FF (25 fps)
 function useTimecode() {
@@ -132,7 +134,7 @@ export default function Hero({ ready = true }) {
       {/* huge word behind him */}
       <div className="pointer-events-none absolute inset-0" style={layer(-22, -10)}>
       <h2 className="word-in absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[26vw] font-medium leading-none tracking-tight text-fg/15 md:left-[60%] md:top-[40%] md:text-[19vw]">
-        VISUALS
+        {H.bigWord}
       </h2>
       </div>
 
@@ -140,13 +142,13 @@ export default function Hero({ ready = true }) {
       <div className="pointer-events-none absolute inset-0" style={layer(14, 8)}>
         <div className={`portrait-in absolute bottom-[53vh] left-1/2 w-max -translate-x-1/2 md:bottom-0 md:left-[63%] ${p.size}`}>
           <img
-            src={`${base}${p.file}-raw.webp`}
-            alt="Kulara Ramanayake (raw photo)"
+            src={base + H.photoRaw}
+            alt={`${PAGES.name} (raw photo)`}
             className="h-full w-auto max-w-none object-contain"
           />
           <img
-            src={`${base}${p.file}-graded.webp`}
-            alt="Kulara Ramanayake (colour graded)"
+            src={base + H.photoGraded}
+            alt={`${PAGES.name} (colour graded)`}
             className="absolute inset-0 h-full w-auto max-w-none object-contain transition-[clip-path] duration-1000 ease-in-out"
             style={{ clipPath: graded ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)' }}
           />
@@ -187,34 +189,34 @@ export default function Hero({ ready = true }) {
       {/* name + intro */}
       <div className="absolute bottom-36 left-6 right-6 z-20 md:bottom-32 md:left-12 md:max-w-xl">
         <p className="reveal flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-fg/80" style={{ "--d": "0.3s" }}>
-          <span className="h-2 w-2 rounded-full bg-accent" /> HELLO, I'M KULARA RAMANAYAKE
+          <span className="h-2 w-2 rounded-full bg-accent" /> {H.greeting}
         </p>
         <h1 className="mt-3 text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] md:text-7xl">
           <span className="block overflow-hidden pb-1">
-            <span className="line-up block" style={{ "--d": "0.45s" }}>Kulara</span>
+            <span className="line-up block" style={{ "--d": "0.45s" }}>{PAGES.name.split(' ')[0]}</span>
           </span>
           <span className="block overflow-hidden pb-2">
             <span className="line-up block" style={{ "--d": "0.6s" }}>
-              Ramanayake<span className="text-accent">.</span>
+              {PAGES.name.split(' ').slice(1).join(' ')}<span className="text-accent">.</span>
             </span>
           </span>
         </h1>
         <p className="reveal mt-5 text-lg font-light leading-snug text-fg/90 md:text-xl" style={{ "--d": "0.85s" }}>
-          I don't just record moments.
-          <br />I frame the feeling.
+          {H.line1}
+          <br />{H.line2}
         </p>
         <p className="reveal mt-3 max-w-sm text-sm leading-relaxed text-fg/65" style={{ "--d": "1s" }}>
-          Videographer &amp; photographer — weddings, events, aerial and nature, from Sri Lanka.
+          {H.intro}
         </p>
         <div className="reveal mt-7 flex flex-wrap items-center gap-6" style={{ "--d": "1.15s" }}>
           <Magnetic>
-          <a href="#work" data-cursor="PLAY" className="flex items-center gap-3 rounded-full bg-fg px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-paper transition-transform hover:scale-105">
-            ▶ WATCH SHOWREEL
+          <a href={H.reelLink || '#work'} target={/^https?:/.test(H.reelLink) ? '_blank' : undefined} rel="noreferrer" data-cursor="PLAY" className="flex items-center gap-3 rounded-full bg-fg px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-paper transition-transform hover:scale-105">
+            {H.reelButton}
           </a>
           </Magnetic>
           <Magnetic strength={0.25}>
           <button onClick={() => setAbout(true)} data-cursor="READ" className="border-b border-fg/60 pb-1 font-mono text-[11px] tracking-[0.2em] text-fg/90 hover:border-accent hover:text-accent">
-            MY STORY →
+            {H.storyButton}
           </button>
           </Magnetic>
         </div>
@@ -223,12 +225,12 @@ export default function Hero({ ready = true }) {
       {/* bottom-left: scroll hint */}
       <div className="reveal absolute bottom-16 left-6 z-20 hidden items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-fg/70 md:left-12 md:flex" style={{ "--d": "1.4s" }}>
         <span className="grid h-10 w-10 place-items-center rounded-full border border-fg/40"><span className="animate-bounce">↓</span></span>
-        SCROLL TO EXPLORE · SCENE 01
+        {H.scrollHint}
       </div>
 
       {/* bottom-right: RAW / GRADED toggle */}
       <div className="reveal absolute bottom-16 right-6 z-20 flex flex-col items-end gap-2 md:right-12" style={{ "--d": "1.4s" }}>
-        <span className="font-mono text-[10px] tracking-[0.2em] text-fg/70">TAP TO SEE THE GRADE</span>
+        <span className="font-mono text-[10px] tracking-[0.2em] text-fg/70">{H.gradeHint}</span>
         <Magnetic strength={0.25}>
         <button
           data-cursor="GRADE"

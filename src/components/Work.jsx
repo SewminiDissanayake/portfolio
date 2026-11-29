@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 import { CATEGORIES, WORKS } from '../data/works'
 import EventStory from './EventStory'
 import Magnetic from './Magnetic'
@@ -110,14 +111,14 @@ export default function Work() {
       <div className="mb-6 grid gap-8 md:mb-4 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-fg/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> 02 — SELECTED WORK
+            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.work.eyebrow}
           </p>
           <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            Moments, <em className="font-display font-medium italic text-accent">framed.</em>
+            {PAGES.work.title} <em className="font-display font-medium italic text-accent">{PAGES.work.italic}</em>
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-fg/65 md:text-right">
-          Turn the dial — pick a mode. Weddings, events, the island from above, portraits and the quiet in between.
+          {PAGES.work.intro}
         </p>
       </div>
 

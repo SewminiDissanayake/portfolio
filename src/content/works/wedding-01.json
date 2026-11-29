@@ -1,0 +1,17 @@
+{
+  "order": 1,
+  "title": "The Kandy Wedding",
+  "category": "Weddings",
+  "location": "Kandy",
+  "year": 2026,
+  "role": "Shot & edited",
+  "image": "/work/sample-wedding-1.webp",
+  "layout": "album",
+  "story": "An autumn lakeside wedding — soft light, slow moments and a lot of laughter. (Sample text: replace with the real story.)",
+  "photos": [
+    "/work/sample-wedding-1.webp",
+    "/work/sample-wedding-2.webp",
+    "/work/sample-wedding-3.webp",
+    "/work/sample-wedding-4.webp"
+  ]
+}

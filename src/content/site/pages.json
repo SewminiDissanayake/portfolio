@@ -1,0 +1,69 @@
+{
+  "name": "Kulara Ramanayake",
+  "firstName": "Kulara",
+  "seoTitle": "Kulara Ramanayake — Videographer & Photographer",
+  "seoDescription": "Kulara Ramanayake — videographer and photographer from Sri Lanka. Weddings, events, aerial and nature.",
+  "instagramHandle": "@kulara.visuals",
+  "whatsappGreeting": "Hi Kulara! I saw your portfolio 👋",
+  "hero": {
+    "greeting": "HELLO, I'M KULARA RAMANAYAKE",
+    "line1": "I don't just record moments.",
+    "line2": "I frame the feeling.",
+    "intro": "Videographer & photographer — weddings, events, aerial and nature, from Sri Lanka.",
+    "bigWord": "VISUALS",
+    "photoRaw": "/photo2-raw.webp",
+    "photoGraded": "/photo2-graded.webp",
+    "reelButton": "▶ WATCH SHOWREEL",
+    "reelLink": "#work",
+    "storyButton": "MY STORY →",
+    "gradeHint": "TAP TO SEE THE GRADE",
+    "scrollHint": "SCROLL TO EXPLORE · SCENE 01",
+    "ticker": ["WEDDINGS", "PRE-SHOOTS", "EVENTS", "PHOTOSHOOTS", "AERIAL", "NATURE"]
+  },
+  "work": {
+    "eyebrow": "02 — SELECTED WORK",
+    "title": "Moments,",
+    "italic": "framed.",
+    "intro": "Turn the dial — pick a mode. Weddings, events, the island from above, portraits and the quiet in between."
+  },
+  "aerial": {
+    "eyebrow": "03 — FROM ABOVE",
+    "title": "The island,",
+    "italic": "from above.",
+    "intro": "Drone flights across Sri Lanka — pick a point on the map to see what the camera saw."
+  },
+  "media": {
+    "eyebrow": "04 — MEDIA & PROMOTIONS",
+    "title": "Behind the",
+    "italic": "broadcast.",
+    "unitIntro": "One of the most followed school media units in Sri Lanka. Kulara leads photography & video — covering every big moment of school life, live.",
+    "promoTitle": "Promos that",
+    "promoItalic": "move people.",
+    "promoIntro": "Reels, launch videos and product shoots for local businesses — made to stop the scroll.",
+    "brandsLabel": "BRANDS I'VE WORKED WITH",
+    "promoCta": "Need a promo for your business?"
+  },
+  "lab": {
+    "eyebrow": "05 — THE LAB",
+    "title": "Still learning,",
+    "italic": "always making.",
+    "intro": "Rebrands, short films, video and animation from my degree — the place where I try new things before taking them to clients.",
+    "nextTitle": "Next experiment loading…"
+  },
+  "services": {
+    "eyebrow": "06 — OUR SERVICES",
+    "title": "What I can",
+    "italic": "shoot for you.",
+    "intro": "Pick a service, add what you need, and send it straight to my WhatsApp — I'll reply with a plan.",
+    "priceNote": "Final price depends on date, location and travel."
+  },
+  "contact": {
+    "eyebrow": "07 — AVAILABLE FOR BOOKINGS",
+    "title": "Let's make",
+    "italic": "something",
+    "titleEnd": "real.",
+    "sentTitle": "Message sent.",
+    "sentText": "Thank you — I'll get back to you within a day.",
+    "footerTagline": "VIDEOGRAPHY · PHOTOGRAPHY · SRI LANKA"
+  }
+}

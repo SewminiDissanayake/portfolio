@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PAGES } from '../data/pages'
 
 // Camera-aperture intro: blades open while a counter runs 0 → 100,
 // then a circular "shutter" opens and reveals the page.
@@ -101,7 +102,7 @@ export default function Intro({ onDone }) {
       style={{ WebkitMaskImage: mask, maskImage: mask }}
     >
       <Aperture open={count / 100} />
-      <div className="mt-8 font-mono text-[11px] tracking-[0.35em] text-paper/70">KULARA RAMANAYAKE</div>
+      <div className="mt-8 font-mono text-[11px] tracking-[0.35em] text-paper/70">{PAGES.name.toUpperCase()}</div>
       <div className="mt-3 font-display text-6xl italic tabular-nums md:text-7xl">
         {String(count).padStart(3, '0')}
         <span className="text-accent">%</span>

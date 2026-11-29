@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "type": "film",
+  "title": "The Last Bus",
+  "year": 2026,
+  "module": "Year 2 · Short Film",
+  "role": "Director & editor",
+  "runtime": "8 min",
+  "summary": "A night-time short about two strangers waiting for a bus that may never come. (Sample: replace.)",
+  "image": "/lab/film-01.webp"
+}

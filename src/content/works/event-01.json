@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "title": "Batch Party Night",
+  "category": "Events",
+  "location": "Matale",
+  "year": 2026,
+  "role": "Event coverage",
+  "image": "/work/event-01.webp",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/event-01-01.webp",
+    "/work/event-01-02.webp",
+    "/work/event-01-03.webp",
+    "/work/event-01-04.webp",
+    "/work/event-01-05.webp"
+  ]
+}

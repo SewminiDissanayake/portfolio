@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PAGES } from '../data/pages'
 import { CONTACT } from '../data/contact'
 import { SERVICES, WHATSAPP } from '../data/services'
 import Magnetic from './Magnetic'
@@ -34,8 +35,8 @@ function ContactForm() {
     return (
       <div className="lightbox-in flex h-full flex-col justify-center rounded-sm border border-paper/15 p-10 text-center">
         <p className="text-5xl">📩</p>
-        <p className="mt-5 font-display text-4xl italic">Message sent.</p>
-        <p className="mt-3 text-sm text-paper/60">Thank you — I'll get back to you within a day.</p>
+        <p className="mt-5 font-display text-4xl italic">{PAGES.contact.sentTitle}</p>
+        <p className="mt-3 text-sm text-paper/60">{PAGES.contact.sentText}</p>
       </div>
     )
   }
@@ -101,12 +102,12 @@ export default function Contact() {
           <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(224,134,78,0.18),transparent_65%)]" />
 
           <p className="relative flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#3ecf6a]" /> 07 — AVAILABLE FOR BOOKINGS
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#3ecf6a]" /> {PAGES.contact.eyebrow}
           </p>
           <h2 className="relative mt-6 text-6xl font-extrabold leading-[0.9] tracking-[-0.05em] md:text-[8.5rem]">
-            Let's make
+            {PAGES.contact.title}
             <br />
-            <em className="font-display font-medium italic text-accent">something</em> real.
+            <em className="font-display font-medium italic text-accent">{PAGES.contact.italic}</em> {PAGES.contact.titleEnd}
           </h2>
 
           <div className="relative mt-16 grid gap-14 md:grid-cols-12 md:gap-16">
@@ -114,7 +115,7 @@ export default function Contact() {
             <div className="space-y-8 md:col-span-5">
               <Magnetic strength={0.15} className="block">
                 <a
-                  href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Kulara! I saw your portfolio 👋")}`}
+                  href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(PAGES.whatsappGreeting)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="group flex w-full items-center justify-between gap-4 rounded-full bg-[#25d366] py-3 pl-7 pr-3 text-[#06210f] transition-transform hover:scale-[1.02]"
@@ -172,12 +173,12 @@ export default function Contact() {
 
         {/* giant name */}
         <p className="mt-14 select-none whitespace-nowrap text-[10.3vw] font-extrabold leading-[0.85] tracking-[-0.06em] text-[#f4ecdf]/[0.07]">
-          Kulara Ramanayake
+          {PAGES.name}
         </p>
 
         <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[10px] tracking-[0.2em] text-[#f4ecdf]/45">
-          <span>© {year} KULARA RAMANAYAKE · ALL RIGHTS RESERVED</span>
-          <span>VIDEOGRAPHY · PHOTOGRAPHY · SRI LANKA</span>
+          <span>© {year} {PAGES.name.toUpperCase()} · ALL RIGHTS RESERVED</span>
+          <span>{PAGES.contact.footerTagline}</span>
         </div>
       </footer>
     </>

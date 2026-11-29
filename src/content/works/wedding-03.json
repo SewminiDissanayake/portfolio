@@ -1,0 +1,17 @@
+{
+  "order": 9,
+  "title": "A Homecoming",
+  "category": "Weddings",
+  "location": "Kurunegala",
+  "year": 2024,
+  "role": "Wedding film",
+  "image": "/work/sample-wedding-4.webp",
+  "layout": "film",
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "photos": [
+    "/work/sample-wedding-1.webp",
+    "/work/sample-wedding-2.webp",
+    "/work/sample-wedding-3.webp",
+    "/work/sample-wedding-4.webp"
+  ]
+}

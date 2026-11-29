@@ -1,0 +1,43 @@
+{
+  "email": "hello@example.com",
+  "phone": "+94 XX XXX XXXX",
+  "location": "Matale, Sri Lanka · available island-wide",
+  "formspreeId": null,
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://facebook.com/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://youtube.com/"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://tiktok.com/"
+    }
+  ],
+  "whatsapp": "94XXXXXXXXX",
+  "steps": [
+    {
+      "title": "Chat",
+      "text": "Tell me about your day or your business on WhatsApp."
+    },
+    {
+      "title": "Plan",
+      "text": "We fix the date, places, shot list and the look."
+    },
+    {
+      "title": "Shoot",
+      "text": "I capture it — you just enjoy the moment."
+    },
+    {
+      "title": "Deliver",
+      "text": "Edited photos and films, ready to share."
+    }
+  ]
+}
