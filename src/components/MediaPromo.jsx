@@ -450,7 +450,7 @@ function Promotions() {
       <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-paper/10 pt-10">
         <p className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">{PAGES.media.promoCta}</p>
         <Magnetic>
-          <a href="#contact" className="inline-block rounded-full bg-accent px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-white hover:bg-paper hover:text-[#120d0b]">
+          <a href="#contact" className="glow-hover inline-block rounded-full bg-accent px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-white hover:bg-paper hover:text-[#120d0b]">
             LET'S TALK →
           </a>
         </Magnetic>

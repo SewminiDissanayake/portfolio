@@ -53,7 +53,7 @@ function WorkCard({ work, index, onOpen }) {
         onClick={onOpen}
         onMouseEnter={play}
         onMouseLeave={stop}
-        className="group relative block w-full overflow-hidden rounded-sm text-left"
+        className="card-glow group relative block w-full overflow-hidden rounded-sm text-left"
         aria-label={`Open ${work.title}`}
       >
         <img
@@ -129,7 +129,7 @@ export default function Work() {
         active={filter}
         onPick={(c) => {
           setFilter(c)
-          setTimeout(() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 900)
+          setTimeout(() => gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 1900)
         }}
       />
 

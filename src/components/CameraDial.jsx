@@ -26,6 +26,14 @@ export default function CameraDial({ categories, counts, active, onPick }) {
   const wrap = useRef(null)
   const [visible, setVisible] = useState(false)
   const [small, setSmall] = useState(() => window.matchMedia('(max-width: 640px)').matches)
+  // camera flash: fires once the camera has turned to a chip ("taking a photo" of it)
+  const [shot, setShot] = useState(null) // { i, big, n }
+  const shotTimer = useRef(0)
+  const fire = (i, big, wait) => {
+    clearTimeout(shotTimer.current)
+    shotTimer.current = setTimeout(() => setShot((s) => ({ i, big, n: (s?.n || 0) + 1 })), wait)
+  }
+  useEffect(() => () => clearTimeout(shotTimer.current), [])
 
   // phones: pull the chips closer to the centre so they fit the screen
   useEffect(() => {
@@ -49,6 +57,11 @@ export default function CameraDial({ categories, counts, active, onPick }) {
     return () => clearInterval(id)
   }, [userHover, active, categories.length])
 
+  // every time the camera settles on a chip → small flash
+  useEffect(() => {
+    if (visible) fire(focus, false, 650)
+  }, [focus, visible])
+
   // when a category is picked from outside, look at it
   useEffect(() => {
     const i = categories.indexOf(active)
@@ -58,6 +71,7 @@ export default function CameraDial({ categories, counts, active, onPick }) {
   const pick = (i) => {
     setFocus(i)
     setSpins((s) => s + 1) // one dramatic 360° turn
+    fire(i, true, 950) // …then a big flash when it lands
     onPick(categories[i])
   }
 
@@ -83,6 +97,9 @@ export default function CameraDial({ categories, counts, active, onPick }) {
         style={{ transform: `rotate(${angles[focus]}deg)` }}
       />
 
+      {/* warm glow behind the camera */}
+      <div className="dial-halo pointer-events-none absolute inset-[26%] rounded-full" />
+
       {/* the 3D camera */}
       <div className="absolute inset-[22%]">
         {visible && (
@@ -91,11 +108,31 @@ export default function CameraDial({ categories, counts, active, onPick }) {
             <directionalLight position={[2, 3, 4]} intensity={3} color="#fff1dc" />
             <directionalLight position={[-3, -1, -2]} intensity={1.2} color="#e7b98a" />
             <Suspense fallback={null}>
-              <MirrorlessCamera accent="#b0532a" aim={aim} position={[0.08, 0, 0]} scale={1.15} showOnMobile light={false} />
+              <MirrorlessCamera accent="#b0532a" aim={aim} flash={shot?.n || 0} flashBig={!!shot?.big} position={[0.08, 0, 0]} scale={1.15} showOnMobile light={false} />
             </Suspense>
           </Canvas>
         )}
       </div>
+
+      {/* FLASH: burst from the lens toward the chip, a white wash for a real "shot" */}
+      {shot && (
+        <div key={shot.n} className="pointer-events-none absolute inset-0 z-10">
+          {(() => {
+            const a = (angles[shot.i] * Math.PI) / 180
+            return (
+              <span
+                className={`cam-flash absolute rounded-full ${shot.big ? 'is-big' : ''}`}
+                style={{ left: `${50 + Math.cos(a) * 9}%`, top: `${50 + Math.sin(a) * 9}%` }}
+              />
+            )
+          })()}
+          <div
+            className="cam-beam absolute left-1/2 top-1/2 h-[3px] w-[36%] origin-left"
+            style={{ transform: `rotate(${angles[shot.i]}deg)` }}
+          />
+          {shot.big && <div className="cam-wash absolute inset-[-10%] rounded-full" />}
+        </div>
+      )}
 
       {/* centre read-out */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[17%] text-center font-mono text-[10px] tracking-[0.3em] text-fg/60">
@@ -120,14 +157,19 @@ export default function CameraDial({ categories, counts, active, onPick }) {
             onMouseLeave={() => setUserHover(false)}
             className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-2 font-mono text-[9px] tracking-[0.2em] backdrop-blur transition-all duration-300 md:px-5 md:py-3 md:text-[11px] ${
               isActive
-                ? 'scale-110 border-fg bg-fg text-paper shadow-lg'
+                ? 'chip-glow scale-110 border-fg bg-fg text-paper shadow-lg'
                 : isFocus
-                  ? 'scale-105 border-accent bg-paper/90 text-accent'
+                  ? 'chip-glow-soft scale-105 border-accent bg-paper/90 text-accent'
                   : 'border-fg/20 bg-paper/70 text-fg/70 hover:text-fg'
             }`}
             style={{ left: `${x}%`, top: `${y}%` }}
             aria-pressed={isActive}
           >
+            {shot?.i === i && (
+              <span key={shot.n} className={`chip-shot pointer-events-none absolute -inset-2 ${shot.big ? 'is-big' : ''}`} aria-hidden>
+                <i /><i /><i /><i />
+              </span>
+            )}
             <span className="mr-1.5 hidden text-fg/40 sm:inline">{String(i + 1).padStart(2, '0')}</span>
             {c.toUpperCase()}
             <span className={`ml-1.5 ${isActive ? 'text-accent' : 'text-fg/40'}`}>{String(counts[c] || 0).padStart(2, '0')}</span>

@@ -47,7 +47,7 @@ function hump() {
 //   aim      → optional { x, y } rotation to turn toward (used by the category dial).
 //              Without it, the camera just keeps spinning 360°.
 //   position → where it sits; showOnMobile → also render on phones
-export default function MirrorlessCamera({ accent, aim = null, position = POS, scale = 1.05, showOnMobile = false, light = true }) {
+export default function MirrorlessCamera({ accent, aim = null, position = POS, scale = 1.05, showOnMobile = false, light = true, flash = 0, flashBig = false }) {
   const group = useRef()
   const { size } = useThree()
   const isMobile = size.width < 768
@@ -57,10 +57,20 @@ export default function MirrorlessCamera({ accent, aim = null, position = POS, s
   const humpGeo = useMemo(() => hump(), [])
   const target = useMemo(() => new THREE.Object3D(), [])
 
+  // camera flash: when `flash` changes, the flash window + lens glow and light up for a moment
+  const flashMat = useRef()
+  const flashLight = useRef()
+  const flashAt = useRef(-10)
+  const lastFlash = useRef(flash)
+
   useFrame((state, delta) => {
     if (!group.current) return
     const t = state.clock.elapsedTime
     const g = group.current
+    if (flash !== lastFlash.current) { lastFlash.current = flash; flashAt.current = t }
+    const k = Math.exp(-(t - flashAt.current) * (flashBig ? 6 : 9)) // bright, then fades fast
+    if (flashMat.current) flashMat.current.emissiveIntensity = 0.15 + k * (flashBig ? 9 : 5)
+    if (flashLight.current) flashLight.current.intensity = k * (flashBig ? 14 : 6)
     if (aim) {
       // turn smoothly toward the aimed direction (ease-out)
       const k = 1 - Math.pow(0.02, delta)
@@ -103,6 +113,12 @@ export default function MirrorlessCamera({ accent, aim = null, position = POS, s
         <mesh geometry={humpGeo} position={[-0.08, 0.39, -0.02]}>
           <meshStandardMaterial {...matte} />
         </mesh>
+        {/* built-in flash window on the front of the hump */}
+        <mesh position={[-0.08, 0.42, 0.115]}>
+          <boxGeometry args={[0.2, 0.07, 0.01]} />
+          <meshStandardMaterial ref={flashMat} color="#e9e4da" emissive="#fff3dc" emissiveIntensity={0.15} roughness={0.3} />
+        </mesh>
+        <pointLight ref={flashLight} position={[-0.08, 0.42, 0.6]} color="#fff1dc" intensity={0} distance={4} />
         {/* hot shoe */}
         <mesh position={[-0.08, 0.49, -0.02]}>
           <boxGeometry args={[0.16, 0.02, 0.14]} />

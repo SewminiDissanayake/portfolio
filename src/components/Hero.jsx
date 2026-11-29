@@ -210,7 +210,7 @@ export default function Hero({ ready = true }) {
         </p>
         <div className="reveal mt-7 flex flex-wrap items-center gap-6" style={{ "--d": "1.15s" }}>
           <Magnetic>
-          <a href={H.reelLink || '#work'} target={/^https?:/.test(H.reelLink) ? '_blank' : undefined} rel="noreferrer" data-cursor="PLAY" className="flex items-center gap-3 rounded-full bg-fg px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-paper transition-transform hover:scale-105">
+          <a href={H.reelLink || '#work'} target={/^https?:/.test(H.reelLink) ? '_blank' : undefined} rel="noreferrer" data-cursor="PLAY" className="glow-hover flex items-center gap-3 rounded-full bg-fg px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-paper transition-transform hover:scale-105">
             {H.reelButton}
           </a>
           </Magnetic>

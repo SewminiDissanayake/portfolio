@@ -173,7 +173,7 @@ export default function Services() {
                       href={waLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex w-full items-center justify-center gap-3 rounded-full bg-[#25d366] px-6 py-4 font-mono text-[11px] font-bold tracking-[0.2em] text-[#06210f] transition-transform hover:scale-[1.02]"
+                      className="glow-hover glow-green flex w-full items-center justify-center gap-3 rounded-full bg-[#25d366] px-6 py-4 font-mono text-[11px] font-bold tracking-[0.2em] text-[#06210f] transition-transform hover:scale-[1.02]"
                     >
                       💬 BOOK ON WHATSAPP
                     </a>

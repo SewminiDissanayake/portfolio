@@ -118,7 +118,7 @@ export default function Contact() {
                   href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(PAGES.whatsappGreeting)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex w-full items-center justify-between gap-4 rounded-full bg-[#25d366] py-3 pl-7 pr-3 text-[#06210f] transition-transform hover:scale-[1.02]"
+                  className="glow-hover glow-green group flex w-full items-center justify-between gap-4 rounded-full bg-[#25d366] py-3 pl-7 pr-3 text-[#06210f] transition-transform hover:scale-[1.02]"
                 >
                   <span className="font-mono text-[12px] font-bold tracking-[0.2em]">💬 CHAT ON WHATSAPP</span>
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-[#06210f] text-white transition-transform group-hover:rotate-[-45deg]">→</span>
