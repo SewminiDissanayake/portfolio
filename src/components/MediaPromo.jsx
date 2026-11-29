@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { PAGES } from '../data/pages'
 import { MEDIA_UNIT, PROMOTIONS } from '../data/media'
 import Magnetic from './Magnetic'
+import AwardTrophy from './AwardTrophy'
+import { AudioMeters, CoverageReel, FacebookFeed, Reactions } from './MediaExtras'
 
 const base = import.meta.env.BASE_URL
 
@@ -87,6 +89,7 @@ function ControlRoom() {
   const m = MEDIA_UNIT
   const [program, setProgram] = useState(0) // clip on air
   const [flash, setFlash] = useState(0) // bumps on each cut → restarts the cut animation
+  const [burst, setBurst] = useState(0) // tap the program monitor → a burst of reactions
   const [auto, setAuto] = useState(true)
   const tc = useTimecode()
   const [statsRef, statsIn] = useInView(0.4)
@@ -130,11 +133,12 @@ function ControlRoom() {
       <div className="grid gap-3 md:grid-cols-12">
         {/* PROGRAM */}
         <div className="md:col-span-8">
-          <div className="relative aspect-video overflow-hidden rounded-sm border-2 border-[#e5484d] bg-black">
+          <div className="relative aspect-video cursor-pointer overflow-hidden rounded-sm border-2 border-[#e5484d] bg-black" onClick={() => setBurst((b) => b + 1)} title="Tap to react">
             <div key={program} className="absolute inset-0 cut-in">
               <Picture item={onAir} />
             </div>
-            <span key={`f${flash}`} className="cut-flash pointer-events-none absolute inset-0 bg-white" />
+            {flash > 0 && <span key={`f${flash}`} className="tv-static pointer-events-none absolute inset-0" />}
+            <Reactions burst={burst} />
             {/* overlays */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
             <div className="absolute left-4 top-4 flex items-center gap-2 rounded-sm bg-[#e5484d] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-white">
@@ -196,9 +200,12 @@ function ControlRoom() {
             {i + 1}
           </button>
         ))}
+        <div className="ml-auto flex items-center gap-3">
+          <AudioMeters />
+        </div>
         <button
           onClick={() => setAuto((a) => !a)}
-          className={`ml-auto rounded-sm px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] ${auto ? 'bg-accent text-white' : 'bg-paper/10 text-paper/70'}`}
+          className={` rounded-sm px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] ${auto ? 'bg-accent text-white' : 'bg-paper/10 text-paper/70'}`}
         >
           {auto ? '● AUTO' : '○ AUTO'}
         </button>
@@ -210,6 +217,9 @@ function ControlRoom() {
           <Stat key={s.label} s={s} start={statsIn} />
         ))}
       </div>
+
+      {/* coverage timeline (film reel) */}
+      <CoverageReel items={m.coverage} />
 
       {/* award card, revealed by a spotlight */}
       <div ref={awardRef} className={`award-stage relative mt-16 overflow-hidden rounded-sm border border-paper/10 px-6 py-14 md:px-14 md:py-20 ${awardIn ? 'is-lit' : ''}`}>
@@ -239,6 +249,7 @@ function ControlRoom() {
 
           {/* text */}
           <div className="text-center md:col-span-7 md:text-left">
+            <AwardTrophy className="award-text mx-auto mb-4 h-56 w-56 md:mx-0 md:h-64 md:w-64" />
             <p className="award-text flex items-center justify-center gap-3 font-mono text-[11px] tracking-[0.35em] text-accent md:justify-start">
               <span className="text-lg">🏆</span> AWARD · {m.award.date.toUpperCase()}
             </p>
@@ -248,6 +259,9 @@ function ControlRoom() {
           </div>
         </div>
       </div>
+
+      {/* the real Facebook page, live */}
+      <FacebookFeed page={m.page} name={m.name} />
     </div>
   )
 }

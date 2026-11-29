@@ -228,6 +228,7 @@ collections:
               - { name: promoIntro, label: Promotions intro, widget: text }
               - { name: brandsLabel, label: Brands strip label, widget: string }
               - { name: promoCta, label: Bottom question, widget: string }
+              - { name: coverageTitle, label: Coverage reel heading, widget: string }
           - name: lab
             label: The Lab section
             widget: object
@@ -341,7 +342,7 @@ collections:
               - { name: school, label: School, widget: string }
               - { name: role, label: My role, widget: string }
               - { name: years, label: Years, widget: string }
-              - { name: page, label: Facebook page link, widget: string }
+              - { name: page, label: Facebook page link, widget: string, hint: 'The full page link, e.g. https://www.facebook.com/YourPageName — the live Facebook feed shows on the site once this is a real page.' }
               - name: stats
                 label: Numbers
                 widget: list
@@ -359,6 +360,15 @@ collections:
                   - { name: date, label: Date, widget: string }
                   - { name: photo, label: Photo, widget: image }
                   - { name: note, label: Note, widget: text, required: false }
+              - name: coverage
+                label: Coverage log (film reel)
+                widget: list
+                hint: 'School events covered — shows as a film reel you can drag. Oldest first.'
+                fields:
+                  - { name: date, label: Date, widget: string, hint: 'e.g. May 2026' }
+                  - { name: title, label: Event, widget: string }
+                  - { name: image, label: Photo, widget: image }
+                  - { name: note, label: Short note, widget: string, required: false }
               - name: clips
                 label: Monitor wall clips
                 widget: list

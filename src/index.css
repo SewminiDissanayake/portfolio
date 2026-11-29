@@ -254,3 +254,49 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dial-halo, .cam-flash, .cam-beam, .cam-wash, .chip-shot, .chip-shot::after { animation: none; opacity: 0; }
 }
+
+/* ───────── media unit: live extras ───────── */
+.reaction { animation: react-float linear forwards; will-change: transform, opacity; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+@keyframes react-float {
+  0% { transform: translate(0, 0) scale(.4); opacity: 0; }
+  12% { transform: translate(-4px, -30px) scale(1); opacity: 1; }
+  50% { transform: translate(8px, -140px); }
+  100% { transform: translate(-6px, -300px) scale(.9); opacity: 0; }
+}
+/* TV static on every camera cut */
+.tv-static {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px);
+  background-size: 160px 160px, auto;
+  mix-blend-mode: screen;
+  animation: tv-static .42s steps(1) forwards, tv-jitter .07s steps(2) 6;
+}
+@keyframes tv-static { 0% { opacity: 1; } 55% { opacity: .85; } 80% { opacity: .35; } 100% { opacity: 0; } }
+@keyframes tv-jitter { 0% { background-position: 0 0, 0 0; } 50% { background-position: 37px -61px, 0 1px; } 100% { background-position: -53px 29px, 0 2px; } }
+/* VU meters */
+.vu { height: 100%; background: linear-gradient(to top, #3ecf6a 0 60%, #f0c94a 60% 82%, #e5484d 82%); animation: vu 1s ease-in-out infinite; transform-origin: bottom; }
+@keyframes vu {
+  0% { transform: scaleY(.35); } 15% { transform: scaleY(.8); } 30% { transform: scaleY(.5); } 45% { transform: scaleY(.95); }
+  60% { transform: scaleY(.45); } 75% { transform: scaleY(.7); } 90% { transform: scaleY(.3); } 100% { transform: scaleY(.35); }
+}
+/* film reel with sprocket holes */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.film-reel > div { position: relative; border-radius: 4px; }
+.film-reel > div::before, .film-reel > div::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 10px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(244,236,223,.85) 9px 19px, transparent 19px 28px);
+  border-radius: 2px; opacity: .55;
+}
+.film-reel > div::before { top: 8px; }
+.film-reel > div::after { bottom: auto; top: calc(100% - 18px); }
+.film-frame figcaption { color: #f4ecdf; }
+/* spotlight cone over the trophy */
+.trophy-beam {
+  background: linear-gradient(180deg, rgba(255, 220, 160, .28), rgba(255, 220, 160, .05) 70%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  filter: blur(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reaction, .tv-static, .vu { animation: none; opacity: 0; }
+}

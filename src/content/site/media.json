@@ -66,6 +66,44 @@
         "image": "/media/media-06.webp",
         "video": null
       }
+    ],
+    "coverage": [
+      {
+        "date": "Jan 2026",
+        "title": "Thai Pongal Celebration",
+        "image": "/media/media-05.webp",
+        "note": "Placeholder — replace with a real event."
+      },
+      {
+        "date": "Feb 2026",
+        "title": "Annual Sports Meet",
+        "image": "/media/media-01.webp",
+        "note": "Live photo updates all day."
+      },
+      {
+        "date": "Mar 2026",
+        "title": "Prize Giving 2026",
+        "image": "/media/media-02.webp",
+        "note": ""
+      },
+      {
+        "date": "May 2026",
+        "title": "Vesak Celebration",
+        "image": "/media/media-03.webp",
+        "note": "Lantern night, shot after dark."
+      },
+      {
+        "date": "Aug 2026",
+        "title": "Annual Concert",
+        "image": "/media/media-04.webp",
+        "note": ""
+      },
+      {
+        "date": "Oct 2026",
+        "title": "Thrimalee Awards Night",
+        "image": "/media/award.webp",
+        "note": "The night the page won."
+      }
     ]
   },
   "promotions": {

@@ -18,7 +18,14 @@
     "storyButton": "MY STORY →",
     "gradeHint": "TAP TO SEE THE GRADE",
     "scrollHint": "SCROLL TO EXPLORE · SCENE 01",
-    "ticker": ["WEDDINGS", "PRE-SHOOTS", "EVENTS", "PHOTOSHOOTS", "AERIAL", "NATURE"]
+    "ticker": [
+      "WEDDINGS",
+      "PRE-SHOOTS",
+      "EVENTS",
+      "PHOTOSHOOTS",
+      "AERIAL",
+      "NATURE"
+    ]
   },
   "work": {
     "eyebrow": "02 — SELECTED WORK",
@@ -41,7 +48,8 @@
     "promoItalic": "move people.",
     "promoIntro": "Reels, launch videos and product shoots for local businesses — made to stop the scroll.",
     "brandsLabel": "BRANDS I'VE WORKED WITH",
-    "promoCta": "Need a promo for your business?"
+    "promoCta": "Need a promo for your business?",
+    "coverageTitle": "Every big moment, on film."
   },
   "lab": {
     "eyebrow": "05 — THE LAB",
