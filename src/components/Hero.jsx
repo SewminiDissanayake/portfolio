@@ -119,6 +119,16 @@ export default function Hero({ ready = true }) {
   const [menu, setMenu] = useState(false)
   const timecode = useTimecode()
 
+  // secret door: tap the KR. logo 5 times quickly → admin page
+  const taps = useRef([])
+  const logoTap = (e) => {
+    e.preventDefault()
+    const now = Date.now()
+    taps.current = [...taps.current.filter((t) => now - t < 2500), now]
+    if (taps.current.length >= 5) window.location.href = `${base}admin/`
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <section id="top" ref={sectionRef} className={`${ready ? 'is-ready' : 'is-waiting'} hero-bg relative h-screen min-h-[640px] w-full overflow-hidden text-fg`}>
       {/* film grain */}
@@ -169,7 +179,7 @@ export default function Hero({ ready = true }) {
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#e5212b]" /> REC {timecode}
         </span>
         <Magnetic>
-        <a href="#" data-cursor="HOME" className="grid h-14 w-14 place-items-center rounded-full bg-[var(--hero-edge)]/85 font-display text-xl italic text-fg shadow-lg ring-1 ring-fg/15 backdrop-blur">
+        <a href="#" onClick={logoTap} data-cursor="HOME" className="grid h-14 w-14 place-items-center rounded-full bg-[var(--hero-edge)]/85 font-display text-xl italic text-fg shadow-lg ring-1 ring-fg/15 backdrop-blur">
           <span>
             KR<span className="text-accent">.</span>
           </span>
