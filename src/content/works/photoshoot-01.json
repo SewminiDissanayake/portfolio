@@ -1,17 +1,23 @@
 {
-  "order": 11,
-  "title": "Studio Portraits",
+  "title": "Portraits",
   "category": "Photoshoots",
-  "location": "Matale",
-  "year": 2026,
+  "location": "Kandy",
+  "year": 2024,
   "role": "Portrait session",
-  "image": "/work/photoshoot-01.webp",
-  "layout": "magazine",
-  "story": "Placeholder story — replace with a few words about this shoot.",
+  "image": "/uploads/34142.jpg",
   "photos": [
-    "/work/photoshoot-01-01.webp",
-    "/work/photoshoot-01-02.webp",
-    "/work/photoshoot-01-03.webp",
-    "/work/photoshoot-01-04.webp"
-  ]
+    "/uploads/34146.jpg",
+    "/uploads/34145.jpg",
+    "/uploads/34143.jpg",
+    "/uploads/34144.jpg"
+  ],
+  "story": "\"𝐈'𝐦 𝐚 𝐪𝐮𝐞𝐞𝐧,👸𝐚𝐧𝐝 𝐦𝐲 𝐜𝐫𝐨𝐰𝐧 𝐢𝐬 𝐢𝐧𝐯𝐢𝐬𝐢𝐛𝐥𝐞 👑🥰🌸  \n 𝐈𝐧 𝐟𝐫𝐚𝐦𝐞 - @Sammani Samarasinghe",
+  "text": [],
+  "layout": "magazine",
+  "video": "",
+  "preview": "",
+  "lat": null,
+  "lng": null,
+  "altitude": null,
+  "order": 11
 }
