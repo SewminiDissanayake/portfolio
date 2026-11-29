@@ -1,17 +1,24 @@
 {
-  "order": 10,
   "title": "Before the Big Day",
   "category": "Pre-shoots",
-  "location": "Nuwara Eliya",
-  "year": 2026,
+  "location": "Ovilikanda",
+  "year": 2025,
   "role": "Pre-shoot photography",
-  "image": "/work/sample-wedding-3.webp",
-  "layout": "album",
-  "story": "A misty hill-country morning with the couple, weeks before the wedding. (Sample text: replace with the real story.)",
+  "image": "/uploads/34138.jpg",
   "photos": [
-    "/work/sample-wedding-3.webp",
-    "/work/sample-wedding-1.webp",
-    "/work/sample-wedding-4.webp",
-    "/work/sample-wedding-2.webp"
-  ]
+    "/uploads/34134.jpg",
+    "/uploads/34141.jpg",
+    "/uploads/34135.jpg",
+    "/uploads/34136.jpg",
+    "/uploads/34139.jpg"
+  ],
+  "story": "A misty hill-country morning with the couple, weeks before the wedding. (Sample text: replace with the real story.)",
+  "text": [],
+  "layout": "album",
+  "video": "",
+  "preview": "",
+  "lat": null,
+  "lng": null,
+  "altitude": null,
+  "order": 10
 }
