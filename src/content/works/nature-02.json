@@ -1,17 +1,24 @@
 {
-  "order": 8,
-  "title": "Quiet Forest",
+  "title": "Landscape",
   "category": "Nature",
-  "location": "Sinharaja",
-  "year": 2024,
+  "location": "Padiwita",
+  "year": 2026,
   "role": "Photography",
-  "image": "/work/nature-02.webp",
-  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "image": "/uploads/2772.jpg",
   "photos": [
-    "/work/nature-02-01.webp",
-    "/work/nature-02-02.webp",
+    "/uploads/2770.jpg",
+    "/uploads/2472.jpg",
     "/work/nature-02-03.webp",
     "/work/nature-02-04.webp",
     "/work/nature-02-05.webp"
-  ]
+  ],
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "text": [],
+  "layout": "album",
+  "video": "",
+  "preview": "",
+  "lat": null,
+  "lng": null,
+  "altitude": null,
+  "order": 8
 }
