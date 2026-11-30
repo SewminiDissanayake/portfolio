@@ -16,6 +16,19 @@ backend:
 media_folder: public/uploads
 public_folder: /uploads
 
+# Photos are shrunk + converted to WebP automatically on upload, so straight-from-camera
+# photos don't slow the site down (videos and other files are left as they are).
+media_libraries:
+  default:
+    config:
+      max_file_size: 52428800 # 50 MB — longer videos should go on YouTube instead
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
 collections:
   # ───────────────────────── WORK ─────────────────────────
   - name: works
@@ -71,12 +84,63 @@ collections:
           - { label: 'Collage', value: collage }
           - { label: 'Film strip', value: film }
         hint: 'Leave empty to use the default for the category.'
-      - { name: video, label: Video link (optional), widget: string, required: false, hint: 'A YouTube link' }
-      - { name: preview, label: Hover clip (optional), widget: file, required: false, hint: 'Short muted .mp4 that plays when you hover the card' }
-      - { name: lat, label: Drone map — latitude, widget: number, value_type: float, required: false, hint: 'Aerial only. Google Maps → right-click the place → copy the numbers (first one)' }
+      - { name: video, label: Video (optional), widget: file, required: false, accept: 'video/*', hint: 'Upload a video file (MP4, under 50 MB) — or paste a YouTube link. For long films, YouTube is better.' }
+      - { name: preview, label: Hover clip (optional), widget: file, required: false, accept: 'video/*', hint: 'A few seconds of video (MP4, small) that plays when you hover the card.' }
+      - { name: lat, label: Drone map — latitude, widget: number, value_type: float, required: false, hint: 'Aerial only. Optional — the town in Location (Ella, Mirissa, Sigiriya…) is usually enough. For an exact spot: Google Maps → right-click → copy the first number.' }
       - { name: lng, label: Drone map — longitude, widget: number, value_type: float, required: false, hint: 'Aerial only (second number)' }
       - { name: altitude, label: Flight height (m), widget: number, value_type: int, required: false }
       - { name: order, label: Position, widget: number, value_type: int, required: false, hint: 'Smaller numbers show first. Leave empty to show at the top.' }
+
+  # ───────────────────────── DRONE MAP ─────────────────────────
+  # Same files as "Work", but only the Aerial ones — so the drone section is easy to find.
+  - name: drone
+    label: Drone flights (map)
+    label_singular: Drone flight
+    description: Everything here shows on the 3D Sri Lanka map. Type the place in Location and a pin appears there.
+    folder: src/content/works
+    format: json
+    extension: json
+    filter: { field: category, value: Aerial }
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{location}} · {{title}} · {{altitude}} m'
+    sortable_fields: [order, year, title, location]
+    fields:
+      - { name: category, widget: hidden, default: Aerial }
+      - { name: title, label: Title, widget: string }
+      - { name: location, label: Location, widget: string, hint: 'Town or place — e.g. Ella, Mirissa, Sigiriya, Knuckles, Nuwara Eliya. The pin goes there automatically.' }
+      - { name: image, label: Cover photo, widget: image, hint: 'Shown in the drone card next to the map.' }
+      - { name: altitude, label: Flight height (m), widget: number, value_type: int, required: false }
+      - { name: year, label: Year, widget: number, value_type: int, default: 2026 }
+      - { name: video, label: Drone video (optional), widget: file, required: false, accept: 'video/*', hint: 'Upload a video file (MP4, under 50 MB) — or paste a YouTube link. For long films, YouTube is better.' }
+      - { name: preview, label: Hover clip (optional), widget: file, required: false, accept: 'video/*', hint: 'A few seconds of video that plays on the card.' }
+      - name: photos
+        label: Gallery photos
+        widget: list
+        required: false
+        field: { name: photo, label: Photo, widget: image }
+      - { name: story, label: Story, widget: text }
+      - name: text
+        label: Extra paragraphs (optional)
+        widget: list
+        required: false
+        field: { name: paragraph, label: Paragraph, widget: text }
+      - { name: role, label: What I did, widget: string, required: false }
+      - name: layout
+        label: Story layout
+        widget: select
+        required: false
+        options:
+          - { label: 'Photo album', value: album }
+          - { label: 'Magazine', value: magazine }
+          - { label: 'Collage', value: collage }
+          - { label: 'Film strip', value: film }
+        hint: 'Leave empty for the film-strip default.'
+      - { name: lat, label: Exact spot — latitude (optional), widget: number, value_type: float, required: false, hint: 'Only if the town name isn’t exact enough. Google Maps → right-click the spot → first number.' }
+      - { name: lng, label: Exact spot — longitude (optional), widget: number, value_type: float, required: false, hint: 'Second number from Google Maps.' }
+      - { name: order, label: Position, widget: number, value_type: int, required: false, hint: 'Smaller numbers show first.' }
 
   # ───────────────────────── THE LAB ─────────────────────────
   - name: lab
@@ -108,8 +172,8 @@ collections:
       - { name: runtime, label: Runtime, widget: string, required: false, hint: 'e.g. 8 min' }
       - { name: summary, label: Summary, widget: text }
       - { name: image, label: Poster / thumbnail, widget: image }
-      - { name: video, label: Video link (optional), widget: string, required: false, hint: 'A YouTube link' }
-      - { name: loop, label: Looping clip (animation only), widget: file, required: false, hint: 'Short muted .mp4' }
+      - { name: video, label: Video (optional), widget: file, required: false, accept: 'video/*', hint: 'Upload a video file (MP4, under 50 MB) — or paste a YouTube link. For long films, YouTube is better.' }
+      - { name: loop, label: Looping clip (animation only), widget: file, required: false, accept: 'video/*', hint: 'Short muted MP4' }
       - name: brand
         label: Rebranding details
         widget: object
@@ -375,7 +439,7 @@ collections:
                 fields:
                   - { name: title, label: Title, widget: string }
                   - { name: image, label: Thumbnail, widget: image }
-                  - { name: video, label: Muted clip (.mp4, optional), widget: file, required: false }
+                  - { name: video, label: Muted clip (.mp4, optional), widget: file, required: false, accept: 'video/*' }
           - name: promotions
             label: Client promotions
             widget: object
@@ -388,7 +452,7 @@ collections:
                   - { name: type, label: Type, widget: string }
                   - { name: views, label: Views, widget: number, value_type: int, required: false }
                   - { name: image, label: Thumbnail (vertical), widget: image }
-                  - { name: video, label: Muted clip (.mp4, optional), widget: file, required: false }
+                  - { name: video, label: Muted clip (.mp4, optional), widget: file, required: false, accept: 'video/*' }
               - { name: clients, label: Clients (“worked with”), widget: list, hint: 'One per line' }
               - name: beforeAfter
                 label: Before / after slider

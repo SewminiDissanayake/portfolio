@@ -62,7 +62,7 @@ export default function EventStory({ work, onClose, onNext }) {
             {yt ? (
               <iframe src={yt} title={`${work.title} — film`} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
             ) : (
-              <video src={`${base}${work.video}`} className="h-full w-full" controls playsInline preload="metadata" />
+              <video src={/^https?:/.test(work.video) ? work.video : `${base}${work.video}`} className="h-full w-full" controls playsInline preload="metadata" />
             )}
           </div>
         </div>

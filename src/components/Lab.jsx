@@ -234,7 +234,7 @@ function Viewer({ p, onClose, onNext }) {
               {yt ? (
                 <iframe src={yt} title={p.title} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
               ) : p.video ? (
-                <video src={`${base}${p.video}`} className="h-full w-full" controls autoPlay playsInline />
+                <video src={/^https?:/.test(p.video) ? p.video : `${base}${p.video}`} className="h-full w-full" controls autoPlay playsInline />
               ) : p.loop ? (
                 <video src={`${base}${p.loop}`} className="h-full w-full object-cover" autoPlay muted loop playsInline />
               ) : (
