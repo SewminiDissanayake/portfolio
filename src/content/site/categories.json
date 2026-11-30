@@ -1,0 +1,10 @@
+{
+  "categories": [
+    { "name": "Weddings", "layout": "album", "drone": false },
+    { "name": "Pre-shoots", "layout": "album", "drone": false },
+    { "name": "Events", "layout": "collage", "drone": false },
+    { "name": "Photoshoots", "layout": "magazine", "drone": false },
+    { "name": "Aerial", "layout": "film", "drone": true },
+    { "name": "Nature", "layout": "magazine", "drone": false }
+  ]
+}

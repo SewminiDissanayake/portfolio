@@ -50,8 +50,13 @@ collections:
       - { name: title, label: Title, widget: string }
       - name: category
         label: Category
-        widget: select
-        options: [Weddings, Pre-shoots, Events, Photoshoots, Aerial, Nature]
+        widget: relation
+        collection: site
+        file: categories
+        value_field: 'categories.*.name'
+        search_fields: ['categories.*.name']
+        display_fields: ['categories.*.name']
+        hint: 'Add or rename categories in Site details → Work categories.'
       - { name: location, label: Location, widget: string, hint: 'e.g. Kandy' }
       - { name: year, label: Year, widget: number, value_type: int, default: 2026 }
       - { name: role, label: What I did, widget: string, required: false, hint: 'e.g. Shot & edited' }
@@ -233,6 +238,28 @@ collections:
     label: Site details
     editor: { preview: false }
     files:
+      - name: categories
+        label: Work categories
+        file: src/content/site/categories.json
+        fields:
+          - name: categories
+            label: Categories
+            label_singular: Category
+            widget: list
+            hint: 'These are the buttons around the camera dial (up to 8 looks best). Drag to reorder. If you rename one, open its works and pick the new name too.'
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string, hint: 'e.g. Weddings, Birthdays, Graduations' }
+              - name: layout
+                label: Default story layout
+                widget: select
+                options:
+                  - { label: 'Photo album', value: album }
+                  - { label: 'Magazine', value: magazine }
+                  - { label: 'Collage', value: collage }
+                  - { label: 'Film strip', value: film }
+              - { name: drone, label: Show on the drone map, widget: boolean, default: false, hint: 'Turn on for drone work. Keep the name “Aerial” if you also use the Drone flights section.' }
+
       - name: pages
         label: Page text (headings, hero, buttons)
         file: src/content/site/pages.json

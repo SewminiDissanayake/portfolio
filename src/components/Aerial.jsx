@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PAGES } from '../data/pages'
-import { WORKS } from '../data/works'
+import { WORKS, isDrone } from '../data/works'
 import IslandMap3D from './IslandMap3D'
 import EventStory from './EventStory'
 import Magnetic from './Magnetic'
@@ -8,7 +8,7 @@ import Magnetic from './Magnetic'
 const base = import.meta.env.BASE_URL
 
 // Aerial projects that have GPS coordinates become pins on the map (north → south)
-const FLIGHTS = WORKS.filter((w) => w.category === 'Aerial' && w.gps).sort((a, b) => b.gps[0] - a.gps[0])
+const FLIGHTS = WORKS.filter((w) => isDrone(w.category) && w.gps).sort((a, b) => b.gps[0] - a.gps[0])
 
 const fmt = (n, pos, neg) => `${pos && n >= 0 ? pos : neg} ${Math.abs(n).toFixed(4)}°`
 

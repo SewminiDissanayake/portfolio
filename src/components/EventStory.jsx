@@ -1,3 +1,4 @@
+import { CATEGORY_INFO } from '../data/works'
 import { useEffect, useRef, useState } from 'react'
 import Lightbox from './Lightbox'
 import { LAYOUTS } from './StoryLayouts'
@@ -5,7 +6,7 @@ import { LAYOUTS } from './StoryLayouts'
 const base = import.meta.env.BASE_URL
 
 // If an event doesn't choose a layout, use one that suits its category
-const DEFAULT_LAYOUT = { 'Pre-shoots': 'album', Photoshoots: 'magazine', Weddings: 'album', Events: 'collage', Aerial: 'film', Nature: 'magazine' }
+// each category's default layout is set in the admin page (Work categories)
 
 // Turn a YouTube link into an embed link (returns null for other links)
 function youtubeEmbed(url) {
@@ -19,7 +20,7 @@ export default function EventStory({ work, onClose, onNext }) {
   const scroller = useRef(null)
   const photos = work.photos?.length ? work.photos : [work.image]
   const yt = youtubeEmbed(work.video)
-  const Layout = LAYOUTS[work.layout] || LAYOUTS[DEFAULT_LAYOUT[work.category]] || LAYOUTS.magazine
+  const Layout = LAYOUTS[work.layout] || LAYOUTS[CATEGORY_INFO[work.category]?.layout] || LAYOUTS.magazine
 
   // Esc closes; lock the page behind; start at the top for each event
   useEffect(() => {
