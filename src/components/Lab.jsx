@@ -4,7 +4,7 @@ import { LAB, LAB_TYPES, STUDY } from '../data/lab'
 import Magnetic from './Magnetic'
 
 const base = import.meta.env.BASE_URL
-const TYPE_LABEL = { rebranding: 'REBRANDING', film: 'SHORT FILM', videography: 'VIDEOGRAPHY', animation: 'ANIMATION' }
+const TYPE_LABEL = { rebranding: 'Rebranding', film: 'Short film', videography: 'Videography', animation: 'Animation' }
 
 function youtubeEmbed(url) {
   const m = url?.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)
@@ -26,7 +26,7 @@ function useInView() {
 
 // ───────────────────────────── cards
 function Tag({ p }) {
-  return <span className="font-mono text-[9px] tracking-[0.2em] text-fg/50">🎓 {p.module.toUpperCase()}</span>
+  return <span className="label text-[12px] text-fg/50">🎓 {p.module}</span>
 }
 
 function Card({ p, i, onOpen }) {
@@ -35,17 +35,17 @@ function Card({ p, i, onOpen }) {
   return (
     <article
       ref={ref}
-      className={`transition-all duration-1000 ease-out ${wide ? 'md:col-span-2' : ''} ${seen ? 'opacity-100' : 'translate-y-10 opacity-0'}`}
+      className={`transition-all duration-1000 ease-out ${wide ? 'md:col-span-2' : ''} `}
       style={{ transitionDelay: `${(i % 3) * 100}ms` }}
     >
       <button onClick={onOpen} className="group block w-full text-left" aria-label={`Open ${p.title}`}>
         {p.type === 'rebranding' ? <BrandPreview p={p} /> : <MediaPreview p={p} />}
         <div className="mt-4">
-          <p className="font-mono text-[10px] tracking-[0.3em] text-accent">{TYPE_LABEL[p.type]} · {p.year}</p>
+          <p className="label text-[12px] text-accent">{TYPE_LABEL[p.type]}, {p.year}</p>
           <h3 className="mt-1.5 text-2xl font-extrabold leading-tight tracking-[-0.03em] transition-colors group-hover:text-accent">{p.title}</h3>
           <p className="mt-2 flex flex-wrap gap-x-3">
             <Tag p={p} />
-            {p.runtime && <span className="font-mono text-[9px] tracking-[0.2em] text-fg/40">· {p.runtime.toUpperCase()}</span>}
+            {p.runtime && <span className="label text-[12px] text-fg/40">· {p.runtime}</span>}
           </p>
         </div>
       </button>
@@ -65,7 +65,7 @@ function MediaPreview({ p }) {
           src={`${base}${p.image}`}
           alt={p.title}
           loading="lazy"
-          className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05] ${p.type === 'animation' ? 'lab-float' : ''}`}
+          className={`h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05] `}
         />
       )}
       {/* play button for films & videos */}
@@ -75,7 +75,7 @@ function MediaPreview({ p }) {
         </span>
       )}
       {p.type === 'film' && (
-        <span className="absolute left-3 top-3 rounded-sm bg-black/50 px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-white backdrop-blur">● NOW SHOWING</span>
+        <span className="absolute left-3 top-3 rounded-sm bg-black/50 px-2 py-1 label text-[12px] text-white backdrop-blur">● Now showing</span>
       )}
     </div>
   )
@@ -89,17 +89,17 @@ function BrandPreview({ p }) {
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 p-3 md:gap-4 md:p-4">
         <div className="relative aspect-square overflow-hidden rounded-sm">
           <img src={`${base}${b.before}`} alt={`${p.title} — old logo`} loading="lazy" className="h-full w-full object-cover grayscale-[40%] transition duration-700 group-hover:grayscale-0" />
-          <span className="absolute left-2 top-2 rounded-sm bg-black/50 px-2 py-0.5 font-mono text-[8px] tracking-[0.2em] text-white">BEFORE</span>
+          <span className="absolute left-2 top-2 rounded-sm bg-black/50 px-2 py-0.5 label text-[12px] text-white">Before</span>
         </div>
-        <span className="font-mono text-xl text-accent transition-transform duration-500 group-hover:translate-x-1">→</span>
+        <span className="label text-xl text-accent transition-transform duration-500 group-hover:translate-x-1"></span>
         <div className="relative aspect-square overflow-hidden rounded-sm">
           <img src={`${base}${b.after}`} alt={`${p.title} — new logo`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-          <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-0.5 font-mono text-[8px] tracking-[0.2em] text-white">AFTER</span>
+          <span className="absolute left-2 top-2 rounded-sm bg-accent px-2 py-0.5 label text-[12px] text-white">After</span>
         </div>
       </div>
       <div className="flex h-12">
         {b.colors.map((c) => (
-          <span key={c.hex} className="flex flex-1 items-end p-1.5 font-mono text-[8px] tracking-[0.1em] transition-[flex] duration-500 hover:flex-[2]" style={{ background: c.hex, color: lum(c.hex) > 0.6 ? '#2a120a' : '#f4ecdf' }}>
+          <span key={c.hex} className="flex flex-1 items-end p-1.5 label text-[12px] transition-[flex] duration-500 hover:flex-[2]" style={{ background: c.hex, color: lum(c.hex) > 0.6 ? '#1f1611' : '#eee4d1' }}>
             {c.hex}
           </span>
         ))}
@@ -137,8 +137,8 @@ function LogoCompare({ b, title }) {
     >
       <img src={`${base}${b.after}`} alt={`${title} — new logo`} className="absolute inset-0 h-full w-full object-cover" draggable="false" />
       <img src={`${base}${b.before}`} alt={`${title} — old logo`} className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} draggable="false" />
-      <span className="absolute left-3 top-3 rounded-sm bg-black/60 px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-white">BEFORE</span>
-      <span className="absolute right-3 top-3 rounded-sm bg-accent px-2 py-1 font-mono text-[9px] tracking-[0.2em] text-white">AFTER</span>
+      <span className="absolute left-3 top-3 rounded-sm bg-black/60 px-2 py-1 label text-[12px] text-white">Before</span>
+      <span className="absolute right-3 top-3 rounded-sm bg-accent px-2 py-1 label text-[12px] text-white">After</span>
       <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}>
         <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm text-black shadow-lg">↔</span>
       </div>
@@ -161,28 +161,28 @@ function Viewer({ p, onClose, onNext }) {
 
   return (
     <div className="lightbox-in fixed inset-0 z-[70] overflow-y-auto bg-[#120806] text-paper" role="dialog" aria-modal="true" aria-label={p.title}>
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-paper/10 bg-[#120806]/90 px-6 py-4 font-mono text-[11px] tracking-[0.25em] backdrop-blur md:px-12">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-paper/10 bg-[#120806]/90 px-6 py-4 label text-[12px] backdrop-blur md:px-12">
         <span className="text-paper/60">
-          <span className="text-accent">●</span> THE LAB · {TYPE_LABEL[p.type]}
+          <span className="text-accent">●</span> The Lab: {TYPE_LABEL[p.type]}
         </span>
-        <button onClick={onClose} className="rounded-full border border-paper/30 px-4 py-2 hover:border-accent hover:text-accent">CLOSE ✕</button>
+        <button onClick={onClose} className="rounded-full border border-paper/30 px-4 py-2 hover:border-accent hover:text-accent">Close ✕</button>
       </div>
 
       <div key={p.id} className="px-6 py-12 md:px-12 md:py-16">
         {/* title block */}
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.3em] text-accent">🎓 {p.module.toUpperCase()}</p>
+            <p className="label text-[12px] text-accent">🎓 {p.module}</p>
             <h2 className="mt-3 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
               {p.title}
               <span className="text-accent">.</span>
             </h2>
             <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-paper/75">{p.summary}</p>
           </div>
-          <dl className="grid grid-cols-3 gap-4 font-mono text-[10px] tracking-[0.2em] md:col-span-4">
-            <div><dt className="text-paper/45">ROLE</dt><dd className="mt-1">{p.role.toUpperCase()}</dd></div>
-            <div><dt className="text-paper/45">YEAR</dt><dd className="mt-1">{p.year}</dd></div>
-            {p.runtime && <div><dt className="text-paper/45">LENGTH</dt><dd className="mt-1">{p.runtime.toUpperCase()}</dd></div>}
+          <dl className="grid grid-cols-3 gap-4 label text-[12px] md:col-span-4">
+            <div><dt className="text-paper/45">Role</dt><dd className="mt-1">{p.role}</dd></div>
+            <div><dt className="text-paper/45">Year</dt><dd className="mt-1">{p.year}</dd></div>
+            {p.runtime && <div><dt className="text-paper/45">Length</dt><dd className="mt-1">{p.runtime}</dd></div>}
           </dl>
         </div>
 
@@ -191,18 +191,18 @@ function Viewer({ p, onClose, onNext }) {
           <div className="mt-12 space-y-10">
             <div className="grid gap-8 md:grid-cols-12">
               <div className="md:col-span-6">
-                <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-paper/50">LOGO · DRAG TO COMPARE</p>
+                <p className="mb-3 label text-[12px] text-paper/50">Logo before and after (drag to compare)</p>
                 <LogoCompare b={p.brand} title={p.title} />
               </div>
               <div className="space-y-8 md:col-span-6">
                 <div>
-                  <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-paper/50">COLOUR PALETTE</p>
+                  <p className="mb-3 label text-[12px] text-paper/50">Colour palette</p>
                   <div className="grid grid-cols-2 gap-3">
                     {p.brand.colors.map((c) => (
                       <div key={c.hex} className="overflow-hidden rounded-sm ring-1 ring-paper/10">
                         <div className="h-24" style={{ background: c.hex }} />
-                        <div className="flex justify-between bg-paper/5 px-3 py-2 font-mono text-[10px] tracking-[0.15em]">
-                          <span>{c.name.toUpperCase()}</span>
+                        <div className="flex justify-between bg-paper/5 px-3 py-2 label text-[12px]">
+                          <span>{c.name}</span>
                           <span className="text-paper/50">{c.hex}</span>
                         </div>
                       </div>
@@ -210,17 +210,17 @@ function Viewer({ p, onClose, onNext }) {
                   </div>
                 </div>
                 <div>
-                  <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-paper/50">TYPOGRAPHY</p>
+                  <p className="mb-3 label text-[12px] text-paper/50">Typography</p>
                   {p.brand.fonts.map((f, i) => (
                     <p key={f} className={`border-b border-paper/10 py-3 ${i === 0 ? 'text-3xl font-extrabold' : 'font-display text-3xl italic'}`}>
-                      {f} <span className="ml-2 font-mono text-[10px] not-italic tracking-[0.2em] text-paper/40">Aa Bb 123</span>
+                      {f} <span className="ml-2 label text-[12px] not-italic text-paper/40">Aa Bb 123</span>
                     </p>
                   ))}
                 </div>
               </div>
             </div>
             <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.3em] text-paper/50">MOCKUPS</p>
+              <p className="mb-3 label text-[12px] text-paper/50">Mockups</p>
               <div className="grid gap-4 md:grid-cols-3">
                 {p.brand.mockups.map((m, i) => (
                   <img key={m} src={`${base}${m}`} alt={`${p.title} — mockup ${i + 1}`} loading="lazy" className={`w-full rounded-sm object-cover ${i === 0 ? 'md:col-span-2 md:row-span-2 md:h-full' : 'aspect-[16/11]'}`} />
@@ -240,7 +240,7 @@ function Viewer({ p, onClose, onNext }) {
               ) : (
                 <div className="relative h-full w-full">
                   <img src={`${base}${p.image}`} alt={p.title} className="h-full w-full object-contain opacity-60" />
-                  <span className="absolute inset-0 grid place-items-center font-mono text-[11px] tracking-[0.3em] text-paper/80">▶ FILM LINK COMING SOON</span>
+                  <span className="absolute inset-0 grid place-items-center label text-[12px] text-paper/80">▶ Film link coming soon</span>
                 </div>
               )}
             </div>
@@ -250,8 +250,8 @@ function Viewer({ p, onClose, onNext }) {
 
       <button onClick={onNext} className="group flex w-full items-center justify-between border-t border-paper/10 px-6 py-12 text-left md:px-12">
         <span>
-          <span className="block font-mono text-[10px] tracking-[0.3em] text-paper/50">NEXT PROJECT</span>
-          <span className="mt-2 block text-3xl font-extrabold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-5xl">Keep exploring →</span>
+          <span className="block label text-[12px] text-paper/50">Next project</span>
+          <span className="mt-2 block text-3xl font-extrabold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-5xl">Keep exploring</span>
         </span>
       </button>
     </div>
@@ -269,11 +269,8 @@ export default function Lab() {
     <section id="lab" className="lab-grid relative bg-paper px-6 py-24 text-fg md:px-12 md:py-32">
       <div className="mb-12 grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-fg/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.lab.eyebrow}
-          </p>
-          <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            {PAGES.lab.title} <em className="font-display font-medium italic text-accent">{PAGES.lab.italic}</em>
+          <h2 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+            {PAGES.lab.title} {PAGES.lab.italic}
           </h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-fg/65">
             {PAGES.lab.intro}
@@ -286,9 +283,9 @@ export default function Lab() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3ecf6a] opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#3ecf6a]" />
             </span>
-            <span className="font-mono text-[10px] leading-relaxed tracking-[0.2em]">
-              CURRENTLY STUDYING
-              <span className="block text-fg/55">{STUDY.degree.toUpperCase()} · {STUDY.year.toUpperCase()}</span>
+            <span className="label text-[12px] leading-relaxed">
+              Currently studying
+              <span className="block text-fg/55">{STUDY.degree}, {STUDY.year}</span>
             </span>
           </div>
         </div>
@@ -302,11 +299,11 @@ export default function Lab() {
               role="tab"
               aria-selected={filter === t.key}
               onClick={() => setFilter(t.key)}
-              className={`rounded-full border px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] transition-colors duration-300 ${
+              className={`rounded-full border px-5 py-2.5 label text-[12px] transition-colors duration-300 ${
                 filter === t.key ? 'border-fg bg-fg text-paper' : 'border-fg/20 bg-paper/60 text-fg/70 hover:border-fg/60 hover:text-fg'
               }`}
             >
-              {t.label.toUpperCase()} <span className={filter === t.key ? 'text-accent' : 'text-fg/40'}>{String(count(t.key)).padStart(2, '0')}</span>
+              {t.label} <span className={filter === t.key ? 'text-accent' : 'text-fg/40'}>{count(t.key)}</span>
             </button>
           </Magnetic>
         ))}
@@ -318,7 +315,7 @@ export default function Lab() {
         ))}
         {/* "still learning" tile at the end */}
         <div className="flex min-h-[260px] flex-col justify-between rounded-sm border border-dashed border-fg/25 p-6 md:col-span-2">
-          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-fg/50">
+          <p className="flex items-center gap-2 label text-[12px] text-fg/50">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> IN PROGRESS
           </p>
           <div>
@@ -326,7 +323,7 @@ export default function Lab() {
             <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-fg/10">
               <span className="lab-loading block h-full w-1/3 rounded-full bg-accent" />
             </div>
-            <p className="mt-3 font-mono text-[10px] tracking-[0.2em] text-fg/50">{STUDY.degree.toUpperCase()} · {STUDY.year.toUpperCase()}</p>
+            <p className="mt-3 label text-[12px] text-fg/50">{STUDY.degree}, {STUDY.year}</p>
           </div>
         </div>
       </div>

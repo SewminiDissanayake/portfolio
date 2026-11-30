@@ -76,9 +76,9 @@ function Stat({ s, start }) {
         {short(n)}
         <span className="text-accent">{s.suffix}</span>
       </p>
-      <p className="mt-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-paper/50">
+      <p className="mt-2 flex items-center gap-2 label text-[12px] text-paper/50">
         {s.live && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5484d]" />}
-        {s.label.toUpperCase()}
+        {s.label}
         {s.live && <span className="text-[#e5484d]">LIVE</span>}
       </p>
     </div>
@@ -114,7 +114,7 @@ function ControlRoom() {
       {/* intro */}
       <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <p className="font-mono text-[11px] tracking-[0.3em] text-accent">{m.school.toUpperCase()} · {m.years}</p>
+          <p className="label text-[12px] text-accent">{m.school}, {m.years}</p>
           <h3 className="mt-3 text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-6xl">{m.name}</h3>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-paper/60">
             {PAGES.media.unitIntro}
@@ -122,8 +122,8 @@ function ControlRoom() {
         </div>
         <div className="md:col-span-4 md:text-right">
           <Magnetic strength={0.2}>
-            <a href={m.page} target="_blank" rel="noreferrer" className="inline-block rounded-full border border-paper/30 px-5 py-2.5 font-mono text-[10px] tracking-[0.2em] hover:border-accent hover:text-accent">
-              VISIT THE PAGE ↗
+            <a href={m.page} target="_blank" rel="noreferrer" className="inline-block rounded-full border border-paper/30 px-5 py-2.5 label text-[12px] hover:border-accent hover:text-accent">
+              Visit the page ↗
             </a>
           </Magnetic>
         </div>
@@ -189,7 +189,7 @@ function ControlRoom() {
               setAuto(false)
               cut(i)
             }}
-            className={`h-10 w-12 rounded-sm font-mono text-[11px] font-bold transition-all ${
+            className={`h-10 w-12 rounded-sm label text-[12px] font-bold transition-all ${
               i === program
                 ? 'bg-[#e5484d] text-white shadow-[0_0_14px_rgba(229,72,77,0.7)]'
                 : i === preview
@@ -205,7 +205,7 @@ function ControlRoom() {
         </div>
         <button
           onClick={() => setAuto((a) => !a)}
-          className={` rounded-sm px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] ${auto ? 'bg-accent text-white' : 'bg-paper/10 text-paper/70'}`}
+          className={` rounded-sm px-4 py-2.5 label text-[12px] ${auto ? 'bg-accent text-white' : 'bg-paper/10 text-paper/70'}`}
         >
           {auto ? '● AUTO' : '○ AUTO'}
         </button>
@@ -234,8 +234,8 @@ function ControlRoom() {
                 <div className="grid h-full w-full place-items-center border border-dashed border-paper/25 text-center">
                   <div>
                     <div className="text-6xl">🏆</div>
-                    <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-paper/45">AWARD PHOTO</p>
-                    <p className="mt-1 font-mono text-[9px] tracking-[0.2em] text-paper/30">media.js → award.photo</p>
+                    <p className="mt-4 label text-[12px] text-paper/45">Award photo</p>
+                    <p className="mt-1 label text-[12px] text-paper/30">media.js → award.photo</p>
                   </div>
                 </div>
               )}
@@ -244,14 +244,14 @@ function ControlRoom() {
                 <span key={c} className={`absolute h-6 w-6 border-accent ${c}`} />
               ))}
             </div>
-            <figcaption className="mt-3 text-center font-mono text-[9px] tracking-[0.3em] text-paper/40">{m.award.date.toUpperCase()}</figcaption>
+            <figcaption className="mt-3 text-center label text-[12px] text-paper/40">{m.award.date}</figcaption>
           </figure>
 
           {/* text */}
           <div className="text-center md:col-span-7 md:text-left">
             <AwardTrophy className="award-text mx-auto mb-4 h-56 w-56 md:mx-0 md:h-64 md:w-64" />
-            <p className="award-text flex items-center justify-center gap-3 font-mono text-[11px] tracking-[0.35em] text-accent md:justify-start">
-              <span className="text-lg">🏆</span> AWARD · {m.award.date.toUpperCase()}
+            <p className="award-text flex items-center justify-center gap-3 label text-[12px] text-accent md:justify-start">
+              <span className="text-lg">🏆</span> Award, {m.award.date}
             </p>
             <h4 className="award-text mt-5 font-display text-4xl italic leading-[1.05] md:text-6xl">{m.award.title}</h4>
             <p className="award-text mt-4 text-sm text-paper/60">{m.award.by}</p>
@@ -286,17 +286,17 @@ function Engagement({ reel, playing }) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="font-mono text-[10px] tracking-[0.3em] text-accent">{reel.type.toUpperCase()}</p>
+        <p className="label text-[12px] text-accent">{reel.type}</p>
         <h4 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">{reel.client}</h4>
       </div>
       <div className="grid grid-cols-2 gap-4 font-mono">
         <div className="border-l border-paper/15 pl-4">
           <p className="text-2xl font-bold tabular-nums">{short(views)}</p>
-          <p className="mt-1 text-[9px] tracking-[0.25em] text-paper/50">👁 VIEWS</p>
+          <p className="mt-1 text-[9px] tracking-[0.25em] text-paper/50">👁 Views</p>
         </div>
         <div className="border-l border-paper/15 pl-4">
           <p className="text-2xl font-bold tabular-nums">{short(likes)}</p>
-          <p className="mt-1 text-[9px] tracking-[0.25em] text-paper/50">❤ LIKES</p>
+          <p className="mt-1 text-[9px] tracking-[0.25em] text-paper/50">❤ Likes</p>
         </div>
       </div>
       <ul className="space-y-2">
@@ -366,7 +366,7 @@ function ReelsWall() {
                       </div>
                       <div className="absolute bottom-4 left-3 right-10 text-left text-white">
                         <p className="text-xs font-bold">{PAGES.instagramHandle}</p>
-                        <p className="mt-0.5 text-[11px] text-white/80">{r.client} · {r.type}</p>
+                        <p className="mt-0.5 text-[11px] text-white/80">{r.client}, {r.type}</p>
                       </div>
                       <div className="absolute bottom-4 right-3 flex flex-col items-center gap-3 text-white">
                         <span className="heart-beat text-lg">❤</span>
@@ -383,7 +383,7 @@ function ReelsWall() {
         {/* arrows */}
         <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 gap-2">
           <button onClick={() => go(-1)} aria-label="Previous reel" className="grid h-11 w-11 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent">←</button>
-          <button onClick={() => go(1)} aria-label="Next reel" className="grid h-11 w-11 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent">→</button>
+          <button onClick={() => go(1)} aria-label="Next reel" className="grid h-11 w-11 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent"></button>
         </div>
       </div>
 
@@ -408,7 +408,7 @@ function BeforeAfter() {
     <div>
       <div className="mb-5 flex items-end justify-between gap-4">
         <h4 className="text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">{ba.title}</h4>
-        <p className="font-mono text-[10px] tracking-[0.25em] text-paper/50">DRAG ↔</p>
+        <p className="label text-[12px] text-paper/50">Drag ↔</p>
       </div>
       <div
         ref={box}
@@ -423,8 +423,8 @@ function BeforeAfter() {
       >
         <img src={`${base}${ba.after}`} alt="After edit" className="absolute inset-0 h-full w-full object-cover" draggable="false" />
         <img src={`${base}${ba.before}`} alt="Before edit" className="absolute inset-0 h-full w-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} draggable="false" />
-        <span className="absolute left-4 top-4 rounded-sm bg-black/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white">RAW</span>
-        <span className="absolute right-4 top-4 rounded-sm bg-accent px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white">{PAGES.firstName.toUpperCase()}'S EDIT</span>
+        <span className="absolute left-4 top-4 rounded-sm bg-black/60 px-2.5 py-1 label text-[12px] text-white">Raw</span>
+        <span className="absolute right-4 top-4 rounded-sm bg-accent px-2.5 py-1 label text-[12px] text-white">{PAGES.firstName}'S EDIT</span>
         <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}>
           <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm text-black shadow-lg">↔</span>
         </div>
@@ -440,7 +440,7 @@ function Promotions() {
     <div>
       <div className="mb-6 max-w-2xl">
         <h3 className="text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-6xl">
-          {PAGES.media.promoTitle} <em className="font-display font-medium italic text-accent">{PAGES.media.promoItalic}</em>
+          {PAGES.media.promoTitle} {PAGES.media.promoItalic}
         </h3>
         <p className="mt-4 text-sm leading-relaxed text-paper/60">{PAGES.media.promoIntro}</p>
       </div>
@@ -449,7 +449,7 @@ function Promotions() {
 
       {/* clients strip */}
       <div className="mt-16 overflow-hidden border-y border-paper/10 py-6">
-        <p className="mb-4 font-mono text-[10px] tracking-[0.3em] text-paper/45">{PAGES.media.brandsLabel}</p>
+        <p className="mb-4 label text-[12px] text-paper/45">{PAGES.media.brandsLabel}</p>
         <div className="film-track flex w-max gap-14">
           {[...clients, ...clients, ...clients, ...clients].map((c, i) => (
             <span key={i} className="whitespace-nowrap font-display text-3xl italic text-paper/70">{c}</span>
@@ -464,8 +464,8 @@ function Promotions() {
       <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-paper/10 pt-10">
         <p className="text-2xl font-extrabold tracking-[-0.02em] md:text-3xl">{PAGES.media.promoCta}</p>
         <Magnetic>
-          <a href="#contact" className="glow-hover inline-block rounded-full bg-accent px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-white hover:bg-paper hover:text-[#120d0b]">
-            LET'S TALK →
+          <a href="#contact" className="inline-block rounded-full bg-accent px-7 py-4 label text-[12px] text-white hover:bg-paper hover:text-[#120d0b]">
+            Let's talk
           </a>
         </Magnetic>
       </div>
@@ -478,21 +478,18 @@ export default function MediaPromo() {
   const [tab, setTab] = useState('media')
   return (
     <section id="media" className="relative bg-[#120d0b] text-paper">
-      <div className="px-6 py-24 md:px-12 md:py-32" style={{ '--color-paper': '#f4ecdf' }}>
+      <div className="px-6 py-24 md:px-12 md:py-32" style={{ '--color-paper': '#eee4d1' }}>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-              <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.media.eyebrow}
-            </p>
-            <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-              {PAGES.media.title} <em className="font-display font-medium italic text-accent">{PAGES.media.italic}</em>
+            <h2 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+              {PAGES.media.title} {PAGES.media.italic}
             </h2>
           </div>
           {/* tabs */}
-          <div className="flex rounded-full border border-paper/20 p-1 font-mono text-[11px] tracking-[0.2em]" role="tablist">
+          <div className="flex rounded-full border border-paper/20 p-1 label text-[12px]" role="tablist">
             {[
-              ['media', '🏫 MEDIA UNIT'],
-              ['promo', '💼 CLIENT PROMOTIONS'],
+              ['media', '🏫 Media unit'],
+              ['promo', '💼 Client promotions'],
             ].map(([k, label]) => (
               <button
                 key={k}

@@ -20,10 +20,10 @@ export function AboutCard({ onOpen }) {
       {ABOUT.facts.map((f, i) => (
         <span key={f.label} className={`flex items-baseline gap-1.5 ${i > 0 ? 'border-l border-fg/15 pl-5' : ''}`}>
           <span className="text-lg font-extrabold tracking-[-0.02em]">{f.value}</span>
-          <span className="font-mono text-[9px] tracking-[0.18em] text-fg/60">{f.label.toUpperCase()}</span>
+          <span className="label text-[12px] text-fg/60">{f.label}</span>
         </span>
       ))}
-      <span className="ml-1 grid h-8 w-8 place-items-center rounded-full bg-fg text-xs text-paper transition-transform group-hover:translate-x-1">→</span>
+      <span className="ml-1 grid h-8 w-8 place-items-center rounded-full bg-fg text-xs text-paper transition-transform group-hover:translate-x-1"></span>
     </button>
   )
 }
@@ -42,11 +42,11 @@ function Milestone({ m, i, root }) {
   const dot =
     m.status === 'award' ? 'bg-accent text-white' : m.status === 'now' ? 'bg-[#3ecf6a] text-white' : 'bg-fg text-paper'
   return (
-    <li ref={ref} className={`relative pb-9 pl-12 transition-all duration-700 ${seen ? 'opacity-100' : 'translate-x-4 opacity-0'}`} style={{ transitionDelay: `${i * 80}ms` }}>
+    <li ref={ref} className={`relative pb-9 pl-12 transition-all duration-700 `} style={{ transitionDelay: `${i * 80}ms` }}>
       <span className={`absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full text-[11px] ${dot}`}>
         {m.status === 'award' ? '🏆' : m.status === 'now' ? '●' : '✓'}
       </span>
-      <p className="font-mono text-[10px] tracking-[0.3em] text-accent">{m.year}</p>
+      <p className="label text-[12px] text-accent">{m.year}</p>
       <h4 className="mt-1 text-xl font-extrabold leading-tight tracking-[-0.02em]">{m.title}</h4>
       <p className="mt-1 text-sm leading-relaxed text-fg/65">{m.text}</p>
       {m.progress != null && (
@@ -94,9 +94,9 @@ export default function AboutPanel({ open, onClose }) {
         aria-label={`About ${PAGES.firstName}`}
         className={`absolute inset-y-0 right-0 w-full max-w-2xl overflow-y-auto bg-paper text-fg shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${open ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-fg/10 bg-paper/90 px-6 py-4 font-mono text-[11px] tracking-[0.25em] backdrop-blur md:px-10">
-          <span className="text-fg/60"><span className="text-accent">●</span> 07 — ABOUT ME</span>
-          <button onClick={onClose} className="rounded-full border border-fg/25 px-4 py-2 hover:border-accent hover:text-accent">CLOSE ✕</button>
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-fg/10 bg-paper/90 px-6 py-4 label text-[12px] backdrop-blur md:px-10">
+          <span className="text-fg/60">About me</span>
+          <button onClick={onClose} className="rounded-full border border-fg/25 px-4 py-2 hover:border-accent hover:text-accent">Close ✕</button>
         </div>
 
         {/* header: photo + intro */}
@@ -106,7 +106,7 @@ export default function AboutPanel({ open, onClose }) {
               <h2 className="text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] md:text-6xl">
                 Hi, I'm <span className="font-display font-medium italic text-accent">{PAGES.firstName}.</span>
               </h2>
-              <p className="mt-4 font-mono text-[10px] tracking-[0.25em] text-fg/60">VIDEOGRAPHER · PHOTOGRAPHER · EDITOR</p>
+              <p className="mt-4 label text-[12px] text-fg/60">Videographer, photographer and editor</p>
             </div>
             <img src={`${base}${ABOUT.photo}`} alt={PAGES.name} className="mx-auto h-72 w-auto object-contain sm:h-80" />
           </div>
@@ -125,14 +125,14 @@ export default function AboutPanel({ open, onClose }) {
             {ABOUT.facts.map((f) => (
               <div key={f.label} className="bg-paper p-4">
                 <p className="text-3xl font-extrabold tracking-[-0.03em]">{f.value}</p>
-                <p className="mt-1 font-mono text-[9px] tracking-[0.2em] text-fg/55">{f.label.toUpperCase()}</p>
+                <p className="mt-1 label text-[12px] text-fg/55">{f.label}</p>
               </div>
             ))}
           </div>
 
           {/* journey */}
           <div>
-            <p className="mb-6 font-mono text-[11px] tracking-[0.3em] text-fg/55">THE JOURNEY</p>
+            <p className="mb-6 label text-[12px] text-fg/55">The journey</p>
             <ol className="relative">
               <span className="absolute bottom-10 left-4 top-2 w-px bg-fg/15" />
               {ABOUT.journey.map((m, i) => (
@@ -143,10 +143,10 @@ export default function AboutPanel({ open, onClose }) {
 
           {/* awards */}
           <div>
-            <p className="mb-5 font-mono text-[11px] tracking-[0.3em] text-fg/55">AWARDS</p>
+            <p className="mb-5 label text-[12px] text-fg/55">Awards</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {ABOUT.awards.map((a) => (
-                <div key={a.title} className="overflow-hidden rounded-sm bg-[#120d0b] text-[#f4ecdf]">
+                <div key={a.title} className="overflow-hidden rounded-sm bg-[#120d0b] text-[#eee4d1]">
                   <div className="aspect-[4/3] overflow-hidden">
                     {a.photo ? (
                       <img src={`${base}${a.photo}`} alt={a.title} className="h-full w-full object-cover object-top" />
@@ -165,7 +165,7 @@ export default function AboutPanel({ open, onClose }) {
 
           {/* tools */}
           <div>
-            <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-fg/55">TOOLS & SKILLS</p>
+            <p className="mb-4 label text-[12px] text-fg/55">Tools and skills</p>
             <div className="flex flex-wrap gap-2">
               {ABOUT.tools.map((t) => (
                 <span key={t} className="rounded-full border border-fg/20 px-4 py-2 text-sm">{t}</span>
@@ -175,9 +175,9 @@ export default function AboutPanel({ open, onClose }) {
 
           {/* call to action */}
           <div className="flex flex-wrap gap-3 border-t border-fg/10 pt-8">
-            <button onClick={() => go('#services')} className="rounded-full bg-fg px-6 py-3.5 font-mono text-[11px] tracking-[0.2em] text-paper hover:bg-accent">SEE SERVICES →</button>
-            <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#25d366] px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.2em] text-[#06210f]">💬 WHATSAPP</a>
-            <button onClick={() => go('#work')} className="rounded-full border border-fg/25 px-6 py-3.5 font-mono text-[11px] tracking-[0.2em] hover:border-accent hover:text-accent">VIEW WORK</button>
+            <button onClick={() => go('#services')} className="rounded-full bg-fg px-6 py-3.5 label text-[12px] text-paper hover:bg-accent">See services</button>
+            <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#25d366] px-6 py-3.5 label text-[12px] font-bold text-[#06210f]">💬 Whatsapp</a>
+            <button onClick={() => go('#work')} className="rounded-full border border-fg/25 px-6 py-3.5 label text-[12px] hover:border-accent hover:text-accent">View work</button>
           </div>
         </div>
       </aside>

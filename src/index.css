@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;800&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400&display=swap');
 @import "tailwindcss";
 
 /* Page colours. "paper" = background, "fg" = text.
@@ -6,14 +6,14 @@
 @theme {
   --color-paper: #e9dfcc;
   --color-fg: #2b211a;
-  --color-accent: #a8462a;
+  --color-accent: #c8321e;
+  --color-grease: #c8321e;
   --color-amber: #c08a4a;
   --color-teal: #5f6f52;
 
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-script: "Pinyon Script", "Brush Script MT", cursive; /* handwritten signature */
 }
 
 /* ---- Themes (switch with data-theme on <html>) ---- */
@@ -31,9 +31,10 @@
 }
 /* Vintage cream (default): dark brown text on a warm paper background */
 :root, [data-theme="cream"] {
-  --color-paper: #f4ecdf;   /* cream (button text, badges) */
-  --color-fg: #2a120a;      /* deep brown text (the old background colour) */
-  --color-accent: #b0532a;  /* rust */
+  --color-paper: #eee4d1;   /* film-paper cream */
+  --color-fg: #1f1611;      /* ink brown */
+  --color-accent: #c8321e;  /* grease-pencil red — the colour photographers mark their selects with */
+  --color-grease: #c8321e;
   --color-amber: #c08a4a;
   --color-teal: #5f6f52;
   --hero-center: #fbf5ec;   /* soft light in the middle */
@@ -153,7 +154,7 @@ body {
 .award-spot { background: radial-gradient(ellipse 40% 60% at 50% 30%, rgba(244, 236, 223, 0.16), transparent 70%); opacity: 0; transition: opacity 1.4s ease; }
 .award-stage .award-badge, .award-stage .award-text { opacity: 0; transform: translateY(16px); transition: all 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .award-stage.is-lit .award-spot { opacity: 1; }
-.award-stage.is-lit .award-badge { opacity: 1; transform: none; transition-delay: 0.4s; box-shadow: 0 0 60px rgba(176, 83, 42, 0.35); }
+.award-stage.is-lit .award-badge { opacity: 1; transform: none; transition-delay: 0.4s; box-shadow: 0 0 60px rgba(200, 50, 30, 0.3); }
 .award-stage.is-lit .award-text { opacity: 1; transform: none; transition-delay: 0.7s; }
 
 /* the lab: notebook grid paper + floating animation stills */
@@ -300,3 +301,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reaction, .tv-static, .vu { animation: none; opacity: 0; }
 }
+
+/* ───────── grease-pencil marks (the site's one signature) ───────── */
+.mark path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .92; transition: stroke-dashoffset .7s cubic-bezier(.6, .05, .3, 1); }
+.mark.is-on path,
+.group:hover > .mark.on-hover path,
+.group:focus-visible > .mark.on-hover path,
+.group:hover .mark.on-hover path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .mark path { transition: none; } }
+
+/* small text labels: plain, sentence case (mono is kept only for real camera data) */
+.label { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0; }
+a.label, button.label, .label a, .label button { font-size: 14px; }

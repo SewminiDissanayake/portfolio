@@ -198,7 +198,7 @@ export default function Hero({ ready = true }) {
 
       {/* name + intro */}
       <div className="absolute bottom-36 left-6 right-6 z-20 md:bottom-32 md:left-12 md:max-w-xl">
-        <p className="reveal flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-fg/80" style={{ "--d": "0.3s" }}>
+        <p className="reveal flex items-center gap-3 label text-[12px] text-fg/80" style={{ "--d": "0.3s" }}>
           <span className="h-2 w-2 rounded-full bg-accent" /> {H.greeting}
         </p>
         <h1 className="mt-3 text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] md:text-7xl">
@@ -220,12 +220,12 @@ export default function Hero({ ready = true }) {
         </p>
         <div className="reveal mt-7 flex flex-wrap items-center gap-6" style={{ "--d": "1.15s" }}>
           <Magnetic>
-          <a href={H.reelLink || '#work'} target={/^https?:/.test(H.reelLink) ? '_blank' : undefined} rel="noreferrer" data-cursor="PLAY" className="glow-hover flex items-center gap-3 rounded-full bg-fg px-7 py-4 font-mono text-[11px] tracking-[0.2em] text-paper transition-transform hover:scale-105">
+          <a href={H.reelLink || '#work'} target={/^https?:/.test(H.reelLink) ? '_blank' : undefined} rel="noreferrer" data-cursor="PLAY" className="flex items-center gap-3 rounded-full bg-fg px-7 py-4 label text-[12px] text-paper transition-transform hover:scale-105">
             {H.reelButton}
           </a>
           </Magnetic>
           <Magnetic strength={0.25}>
-          <button onClick={() => setAbout(true)} data-cursor="READ" className="border-b border-fg/60 pb-1 font-mono text-[11px] tracking-[0.2em] text-fg/90 hover:border-accent hover:text-accent">
+          <button onClick={() => setAbout(true)} data-cursor="READ" className="border-b border-fg/60 pb-1 label text-[12px] text-fg/90 hover:border-accent hover:text-accent">
             {H.storyButton}
           </button>
           </Magnetic>
@@ -233,25 +233,25 @@ export default function Hero({ ready = true }) {
       </div>
 
       {/* bottom-left: scroll hint */}
-      <div className="reveal absolute bottom-16 left-6 z-20 hidden items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-fg/70 md:left-12 md:flex" style={{ "--d": "1.4s" }}>
+      <div className="reveal absolute bottom-16 left-6 z-20 hidden items-center gap-3 label text-[12px] text-fg/70 md:left-12 md:flex" style={{ "--d": "1.4s" }}>
         <span className="grid h-10 w-10 place-items-center rounded-full border border-fg/40"><span className="animate-bounce">↓</span></span>
         {H.scrollHint}
       </div>
 
       {/* bottom-right: RAW / GRADED toggle */}
       <div className="reveal absolute bottom-16 right-6 z-20 flex flex-col items-end gap-2 md:right-12" style={{ "--d": "1.4s" }}>
-        <span className="font-mono text-[10px] tracking-[0.2em] text-fg/70">{H.gradeHint}</span>
+        <span className="label text-[12px] text-fg/70">{H.gradeHint}</span>
         <Magnetic strength={0.25}>
         <button
           data-cursor="GRADE"
           onClick={toggleGrade}
-          className="flex items-center gap-3 rounded-full border border-fg/40 bg-[var(--hero-edge)]/40 px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] backdrop-blur"
+          className="flex items-center gap-3 rounded-full border border-fg/40 bg-[var(--hero-edge)]/40 px-4 py-2.5 label text-[12px] backdrop-blur"
         >
-          <span className={graded ? 'text-fg/50' : 'text-fg'}>RAW</span>
+          <span className={graded ? 'text-fg/50' : 'text-fg'}>Raw</span>
           <span className="relative h-4 w-8 rounded-full bg-fg/20">
             <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-accent transition-all duration-300 ${graded ? 'left-[18px]' : 'left-0.5'}`} />
           </span>
-          <span className={graded ? 'text-fg' : 'text-fg/50'}>GRADED</span>
+          <span className={graded ? 'text-fg' : 'text-fg/50'}>Graded</span>
         </button>
         </Magnetic>
       </div>

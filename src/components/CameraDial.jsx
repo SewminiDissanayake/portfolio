@@ -1,3 +1,4 @@
+import Mark from './Mark'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import MirrorlessCamera from './MirrorlessCamera'
@@ -97,9 +98,6 @@ export default function CameraDial({ categories, counts, active, onPick }) {
         style={{ transform: `rotate(${angles[focus]}deg)` }}
       />
 
-      {/* warm glow behind the camera */}
-      <div className="dial-halo pointer-events-none absolute inset-[26%] rounded-full" />
-
       {/* the 3D camera */}
       <div className="absolute inset-[22%]">
         {visible && (
@@ -108,7 +106,7 @@ export default function CameraDial({ categories, counts, active, onPick }) {
             <directionalLight position={[2, 3, 4]} intensity={3} color="#fff1dc" />
             <directionalLight position={[-3, -1, -2]} intensity={1.2} color="#e7b98a" />
             <Suspense fallback={null}>
-              <MirrorlessCamera accent="#b0532a" aim={aim} flash={shot?.n || 0} flashBig={!!shot?.big} position={[0.08, 0, 0]} scale={1.15} showOnMobile light={false} />
+              <MirrorlessCamera accent="#c8321e" aim={aim} flash={shot?.n || 0} flashBig={!!shot?.big} position={[0.08, 0, 0]} scale={1.15} showOnMobile light={false} />
             </Suspense>
           </Canvas>
         )}
@@ -135,8 +133,8 @@ export default function CameraDial({ categories, counts, active, onPick }) {
       )}
 
       {/* centre read-out */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[17%] text-center font-mono text-[10px] tracking-[0.3em] text-fg/60">
-        <span className="text-accent">●</span> MODE · {(active === 'All' ? focusedName : active).toUpperCase()}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[17%] text-center label text-[12px] text-fg/60">
+        <span className="text-accent">●</span> Mode: {(active === 'All' ? focusedName : active)}
       </div>
 
       {/* category chips around the ring */}
@@ -155,24 +153,25 @@ export default function CameraDial({ categories, counts, active, onPick }) {
               setFocus(i)
             }}
             onMouseLeave={() => setUserHover(false)}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-2 font-mono text-[9px] tracking-[0.2em] backdrop-blur transition-all duration-300 md:px-5 md:py-3 md:text-[11px] ${
+            className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-2 label text-[12px] backdrop-blur transition-all duration-300 md:px-5 md:py-3 md:text-[12px] ${
               isActive
-                ? 'chip-glow scale-110 border-fg bg-fg text-paper shadow-lg'
+                ? 'scale-110 border-fg bg-fg text-paper'
                 : isFocus
-                  ? 'chip-glow-soft scale-105 border-accent bg-paper/90 text-accent'
+                  ? 'scale-105 border-accent bg-paper/90 text-accent'
                   : 'border-fg/20 bg-paper/70 text-fg/70 hover:text-fg'
             }`}
             style={{ left: `${x}%`, top: `${y}%` }}
             aria-pressed={isActive}
           >
+            {/* the pick gets circled in grease pencil */}
+            <Mark on={isActive} className="-left-3 -top-2.5 h-[calc(100%_+_1.25rem)] w-[calc(100%_+_1.5rem)]" />
             {shot?.i === i && (
               <span key={shot.n} className={`chip-shot pointer-events-none absolute -inset-2 ${shot.big ? 'is-big' : ''}`} aria-hidden>
                 <i /><i /><i /><i />
               </span>
             )}
-            <span className="mr-1.5 hidden text-fg/40 sm:inline">{String(i + 1).padStart(2, '0')}</span>
-            {c.toUpperCase()}
-            <span className={`ml-1.5 ${isActive ? 'text-accent' : 'text-fg/40'}`}>{String(counts[c] || 0).padStart(2, '0')}</span>
+            {c}
+            <span className={`ml-1.5 ${isActive ? 'text-accent' : 'text-fg/40'}`}>{counts[c] || 0}</span>
           </button>
         )
       })}

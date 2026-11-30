@@ -48,7 +48,7 @@ export default function Lightbox({ items, index, onClose, onChange }) {
           {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
         </span>
         <button onClick={onClose} className="rounded-full border border-paper/30 px-4 py-2 hover:border-accent hover:text-accent">
-          CLOSE ✕
+          Close ✕
         </button>
       </div>
 
@@ -68,18 +68,18 @@ export default function Lightbox({ items, index, onClose, onChange }) {
           ←
         </button>
         <button onClick={next} aria-label="Next" className="absolute right-3 top-1/2 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full border border-paper/30 text-xl hover:border-accent hover:text-accent md:right-8 md:grid">
-          →
+         
         </button>
       </div>
 
       {/* info */}
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 pb-8 pt-5 md:px-10">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.3em] text-accent">{item.category.toUpperCase()}</p>
+          <p className="label text-[12px] text-accent">{item.category}</p>
           <h3 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">{item.title}</h3>
         </div>
-        <p className="font-mono text-[11px] tracking-[0.2em] text-paper/60">
-          {item.location.toUpperCase()} · {item.year} · {item.role.toUpperCase()}
+        <p className="label text-[12px] text-paper/60">
+          {item.location}, {item.year}, {item.role}
         </p>
       </div>
     </div>

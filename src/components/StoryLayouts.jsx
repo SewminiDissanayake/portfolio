@@ -46,8 +46,8 @@ export function MagazineLayout({ work, photos, open }) {
         <Photo src={pick(photos, 0)} alt={alt(0)} onClick={() => open(0)} className="absolute inset-0 h-full w-full" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
         <div className="pointer-events-none absolute inset-x-6 bottom-10 md:inset-x-12 md:bottom-14">
-          <p className="font-mono text-[11px] tracking-[0.35em] text-paper/80">
-            {work.category.toUpperCase()} · ISSUE {String(work.year).slice(2)}
+          <p className="label text-[12px] text-paper/80">
+            {work.category}, issue {String(work.year).slice(2)}
           </p>
           <h2 className="mt-3 text-6xl font-extrabold leading-[0.88] tracking-[-0.05em] text-paper md:text-[9rem]">
             {work.title}
@@ -68,10 +68,10 @@ export function MagazineLayout({ work, photos, open }) {
             {work.story}
             <span className="text-accent">”</span>
           </blockquote>
-          <dl className="grid grid-cols-3 gap-4 border-y border-paper/15 py-5 font-mono text-[10px] tracking-[0.2em]">
-            <div><dt className="text-paper/45">PLACE</dt><dd className="mt-1">{work.location.toUpperCase()}</dd></div>
-            <div><dt className="text-paper/45">YEAR</dt><dd className="mt-1">{work.year}</dd></div>
-            <div><dt className="text-paper/45">ROLE</dt><dd className="mt-1">{work.role.toUpperCase()}</dd></div>
+          <dl className="grid grid-cols-3 gap-4 border-y border-paper/15 py-5 label text-[12px]">
+            <div><dt className="text-paper/45">Place</dt><dd className="mt-1">{work.location}</dd></div>
+            <div><dt className="text-paper/45">Year</dt><dd className="mt-1">{work.year}</dd></div>
+            <div><dt className="text-paper/45">Role</dt><dd className="mt-1">{work.role}</dd></div>
           </dl>
           <Photo src={pick(photos, 2)} alt={alt(2)} onClick={() => open(2 % photos.length)} className="aspect-[16/10]" delay={150} />
         </div>
@@ -81,9 +81,9 @@ export function MagazineLayout({ work, photos, open }) {
       {photos.length > 3 && (
         <div className="grid gap-6 px-6 pb-16 md:grid-cols-12 md:items-end md:gap-10 md:px-12 md:pb-24">
           <Photo src={photos[3]} alt={alt(3)} onClick={() => open(3)} className="aspect-[16/9] md:col-span-9" />
-          <p className="font-mono text-[10px] leading-relaxed tracking-[0.25em] text-paper/55 md:col-span-3">
-            FRAME 04 —<br />
-            {work.location.toUpperCase()}
+          <p className="label text-[12px] leading-relaxed text-paper/55 md:col-span-3">
+            Frame 04 —<br />
+            {work.location}
             <br />
             {work.year}
           </p>
@@ -126,7 +126,7 @@ function Polaroid({ src, alt, onClick, rot, caption, delay }) {
       {/* tape */}
       <span className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-3deg] bg-[#e8dcc4]/80 shadow-sm" />
       <img src={`${base}${src}`} alt={alt} loading="lazy" className="aspect-square w-full object-cover" />
-      <span className="absolute bottom-3 left-0 right-0 text-center font-display text-lg italic text-[#2a120a] md:bottom-4 md:text-xl">{caption}</span>
+      <span className="absolute bottom-3 left-0 right-0 text-center font-display text-lg italic text-[#1f1611] md:bottom-4 md:text-xl">{caption}</span>
     </button>
   )
 }
@@ -138,7 +138,7 @@ export function CollageLayout({ work, photos, open }) {
     <div className="px-6 py-14 md:px-12 md:py-20">
       {/* poster heading */}
       <div className="text-center">
-        <p className="font-mono text-[11px] tracking-[0.4em] text-accent">— {work.category.toUpperCase()} —</p>
+        <p className="label text-[12px] text-accent">{work.category}</p>
         <h2 className="mx-auto mt-4 max-w-4xl font-display text-6xl italic leading-[0.95] text-paper md:text-8xl">{work.title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-base font-light leading-relaxed text-paper/70">{work.story}</p>
       </div>
@@ -162,7 +162,7 @@ export function CollageLayout({ work, photos, open }) {
       </div>
 
       {photos.length > SPOTS.length && (
-        <p className="mt-10 text-center font-mono text-[10px] tracking-[0.3em] text-paper/50">+ {photos.length - SPOTS.length} MORE — TAP ANY PRINT TO BROWSE ALL</p>
+        <p className="mt-10 text-center label text-[12px] text-paper/50">+ {photos.length - SPOTS.length} MORE — TAP ANY PRINT TO BROWSE ALL</p>
       )}
     </div>
   )
@@ -176,7 +176,7 @@ export function FilmLayout({ work, photos, open }) {
     <div className="py-14 md:py-20">
       <div className="flex flex-wrap items-end justify-between gap-6 px-6 md:px-12">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.35em] text-accent">● REEL 01 · {work.category.toUpperCase()}</p>
+          <p className="label text-[12px] text-accent">Reel 1: {work.category}</p>
           <h2 className="mt-4 text-5xl font-extrabold leading-[0.92] tracking-[-0.04em] text-paper md:text-8xl">
             {work.title}
             <span className="text-accent">.</span>
@@ -185,7 +185,7 @@ export function FilmLayout({ work, photos, open }) {
         </div>
         <div className="flex gap-2">
           <button onClick={() => scrollBy(-1)} aria-label="Scroll left" className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent">←</button>
-          <button onClick={() => scrollBy(1)} aria-label="Scroll right" className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent">→</button>
+          <button onClick={() => scrollBy(1)} aria-label="Scroll right" className="grid h-12 w-12 place-items-center rounded-full border border-paper/30 hover:border-accent hover:text-accent"></button>
         </div>
       </div>
 
@@ -205,10 +205,10 @@ export function FilmLayout({ work, photos, open }) {
         </div>
       </div>
 
-      <dl className="mt-10 grid grid-cols-3 gap-4 px-6 font-mono text-[10px] tracking-[0.2em] md:max-w-2xl md:px-12">
-        <div><dt className="text-paper/45">PLACE</dt><dd className="mt-1">{work.location.toUpperCase()}</dd></div>
-        <div><dt className="text-paper/45">YEAR</dt><dd className="mt-1">{work.year}</dd></div>
-        <div><dt className="text-paper/45">ROLE</dt><dd className="mt-1">{work.role.toUpperCase()}</dd></div>
+      <dl className="mt-10 grid grid-cols-3 gap-4 px-6 label text-[12px] md:max-w-2xl md:px-12">
+        <div><dt className="text-paper/45">Place</dt><dd className="mt-1">{work.location}</dd></div>
+        <div><dt className="text-paper/45">Year</dt><dd className="mt-1">{work.year}</dd></div>
+        <div><dt className="text-paper/45">Role</dt><dd className="mt-1">{work.role}</dd></div>
       </dl>
     </div>
   )
@@ -235,7 +235,7 @@ function Page({ children, delay = 0 }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`mx-auto max-w-6xl bg-[#f7f1e7] p-5 text-[#2a120a] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-all duration-1000 ease-out md:p-10 ${seen ? 'opacity-100' : 'translate-y-12 opacity-0'}`}
+      className={`mx-auto max-w-6xl bg-[#f7f1e7] p-5 text-[#1f1611] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-all duration-1000 ease-out md:p-10 ${seen ? 'opacity-100' : 'translate-y-12 opacity-0'}`}
     >
       {children}
     </div>
@@ -245,11 +245,11 @@ function Page({ children, delay = 0 }) {
 function Paragraph({ work, text, first }) {
   return (
     <div className="flex h-full flex-col justify-center gap-5">
-      {first && <p className="font-mono text-[10px] tracking-[0.35em] text-[#b0532a]">{work.category.toUpperCase()} · {work.location.toUpperCase()} · {work.year}</p>}
-      <p className={`text-[13px] leading-[1.75] text-[#2a120a]/80 md:text-sm ${first ? 'first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-[#b0532a]' : ''}`}>
+      {first && <p className="label text-[12px] text-[#c8321e]">{work.category}, {work.location}, {work.year}</p>}
+      <p className={`text-[13px] leading-[1.75] text-[#1f1611]/80 md:text-sm ${first ? 'first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-[#c8321e]' : ''}`}>
         {text}
       </p>
-      <p className="font-script text-4xl text-[#2a120a] md:text-5xl">{first ? work.title : 'with love'}</p>
+      <p className="font-display italic text-4xl text-[#1f1611] md:text-5xl">{first ? work.title : 'with love'}</p>
     </div>
   )
 }
@@ -298,8 +298,8 @@ export function AlbumLayout({ work, photos, open }) {
           <Pic {...P(k + 2)} />
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-12 md:items-end">
-          <p className="font-script text-4xl md:col-span-4 md:text-5xl">the details</p>
-          <p className="text-[13px] leading-[1.75] text-[#2a120a]/75 md:col-span-8 md:text-sm">{texts[2 % texts.length]}</p>
+          <p className="font-display italic text-4xl md:col-span-4 md:text-5xl">the details</p>
+          <p className="text-[13px] leading-[1.75] text-[#1f1611]/75 md:col-span-8 md:text-sm">{texts[2 % texts.length]}</p>
         </div>
       </div>
     ),
@@ -324,8 +324,8 @@ export function AlbumLayout({ work, photos, open }) {
     <div className="space-y-10 px-4 py-14 md:space-y-16 md:px-12 md:py-20">
       {/* album cover title */}
       <div className="text-center">
-        <p className="font-mono text-[11px] tracking-[0.4em] text-accent">THE ALBUM</p>
-        <h2 className="mt-3 font-script text-6xl text-paper md:text-8xl">{work.title}</h2>
+        <p className="label text-[12px] text-accent">The album</p>
+        <h2 className="mt-3 font-display italic text-6xl text-paper md:text-8xl">{work.title}</h2>
       </div>
       {Array.from({ length: count }).map((_, s) => (
         <Page key={s}>{spreads[s](s * 3)}</Page>

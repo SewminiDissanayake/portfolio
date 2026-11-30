@@ -80,16 +80,13 @@ export default function Services() {
   }
 
   return (
-    <section id="services" className="relative overflow-hidden border-t border-[#2a120a]/10 bg-[#efe5d3]">
-      <div className="px-6 py-24 text-paper md:px-12 md:py-32" style={{ '--color-paper': '#2a120a', '--color-accent': '#b0532a' }}>
+    <section id="services" className="relative overflow-hidden border-t border-[#1f1611]/10 bg-[#efe5d3]">
+      <div className="px-6 py-24 text-paper md:px-12 md:py-32" style={{ '--color-paper': '#1f1611', '--color-accent': '#c8321e' }}>
         {/* heading */}
         <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-              <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.services.eyebrow}
-            </p>
-            <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-              {PAGES.services.title} <em className="font-display font-medium italic text-accent">{PAGES.services.italic}</em>
+            <h2 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+              {PAGES.services.title} {PAGES.services.italic}
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-paper/60 md:col-span-4 md:justify-self-end">
@@ -109,10 +106,10 @@ export default function Services() {
                   className={`group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors ${i === active ? 'text-paper' : 'text-paper/45 hover:text-paper/80'}`}
                 >
                   <span className="flex items-baseline gap-4">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    
                     <span className="text-2xl font-extrabold tracking-[-0.03em] md:text-3xl">{sv.name}</span>
                   </span>
-                  <span className={`text-xl transition-transform duration-300 ${i === active ? 'translate-x-0 text-accent' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'}`}>→</span>
+                  <span className={`text-xl transition-transform duration-300 ${i === active ? 'translate-x-0 text-accent' : '-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'}`}></span>
                 </button>
               </li>
             ))}
@@ -129,12 +126,12 @@ export default function Services() {
             </div>
 
             <div className="flex flex-col">
-              <dl className="grid grid-cols-2 gap-4 border-b border-paper/10 pb-5 font-mono text-[10px] tracking-[0.2em]">
-                <div><dt className="text-paper/45">COVERAGE</dt><dd className="mt-1">{s.hours.toUpperCase()}</dd></div>
-                <div><dt className="text-paper/45">DELIVERY</dt><dd className="mt-1">{s.delivery.toUpperCase()}</dd></div>
+              <dl className="grid grid-cols-2 gap-4 border-b border-paper/10 pb-5 label text-[12px]">
+                <div><dt className="text-paper/45">Coverage</dt><dd className="mt-1">{s.hours}</dd></div>
+                <div><dt className="text-paper/45">Delivery</dt><dd className="mt-1">{s.delivery}</dd></div>
               </dl>
 
-              <p className="mt-6 font-mono text-[10px] tracking-[0.3em] text-paper/50">INCLUDED</p>
+              <p className="mt-6 label text-[12px] text-paper/50">Included</p>
               <ul className="mt-3 space-y-2">
                 {s.includes.map((inc) => (
                   <li key={inc} className="flex items-start gap-3 text-sm text-paper/85">
@@ -143,7 +140,7 @@ export default function Services() {
                 ))}
               </ul>
 
-              <p className="mt-7 font-mono text-[10px] tracking-[0.3em] text-paper/50">ADD-ONS · TAP TO ADD</p>
+              <p className="mt-7 label text-[12px] text-paper/50">Add-ons (tap to add)</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {s.addons.map((a) => {
                   const on = picked.has(a.id)
@@ -165,7 +162,7 @@ export default function Services() {
               {/* estimate */}
               <div className="mt-auto pt-8">
                 <div className="rounded-sm border border-paper/10 bg-white/60 p-5 shadow-[0_20px_40px_-25px_rgba(42,18,10,0.4)]">
-                  <p className="font-mono text-[10px] tracking-[0.3em] text-paper/50">{hasPrice ? 'YOUR ESTIMATE · FROM' : 'PRICE'}</p>
+                  <p className="label text-[12px] text-paper/50">{hasPrice ? 'Your estimate starts from' : 'Price'}</p>
                   <p className="mt-2 text-4xl font-extrabold tracking-[-0.03em] tabular-nums md:text-5xl">{hasPrice ? lkr(total) : 'On request'}</p>
                   <p className="mt-2 text-xs text-paper/45">{PAGES.services.priceNote}</p>
                   <Magnetic strength={0.15} className="mt-5 block w-full">
@@ -173,9 +170,9 @@ export default function Services() {
                       href={waLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="glow-hover glow-green flex w-full items-center justify-center gap-3 rounded-full bg-[#25d366] px-6 py-4 font-mono text-[11px] font-bold tracking-[0.2em] text-[#06210f] transition-transform hover:scale-[1.02]"
+                      className="flex w-full items-center justify-center gap-3 rounded-full bg-[#25d366] px-6 py-4 label text-[12px] font-bold text-[#06210f] transition-transform hover:scale-[1.02]"
                     >
-                      💬 BOOK ON WHATSAPP
+                      💬 Book on WhatsApp
                     </a>
                   </Magnetic>
                 </div>
@@ -186,7 +183,7 @@ export default function Services() {
 
         {/* how it works */}
         <div ref={stepsRef} className="mt-24">
-          <p className="font-mono text-[11px] tracking-[0.3em] text-paper/50">HOW IT WORKS</p>
+          <p className="label text-[12px] text-paper/50">How it works</p>
           <div className="relative mt-8 grid gap-8 md:grid-cols-4">
             {/* line that draws across */}
             <span className="pointer-events-none absolute left-0 right-0 top-5 hidden h-px bg-paper/10 md:block" />
@@ -194,10 +191,10 @@ export default function Services() {
             {STEPS.map((st, i) => (
               <div
                 key={st.title}
-                className={`relative transition-all duration-700 ${stepsIn ? 'opacity-100' : 'translate-y-6 opacity-0'}`}
+                className={`relative transition-all duration-700 `}
                 style={{ transitionDelay: `${300 + i * 300}ms` }}
               >
-                <span className="relative grid h-10 w-10 place-items-center rounded-full border border-accent bg-[#efe5d3] font-mono text-[11px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span className="relative grid h-10 w-10 place-items-center rounded-full border border-accent bg-[#efe5d3] font-mono text-[11px] text-accent">{i + 1}</span>
                 <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">{st.title}</h3>
                 <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-paper/60">{st.text}</p>
               </div>

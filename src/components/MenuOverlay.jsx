@@ -8,9 +8,9 @@ const base = import.meta.env.BASE_URL
 // Full-screen menu opened by the hamburger in the hero.
 // Each link has a preview photo that shows on hover (desktop).
 const LINKS = [
-  { no: '02', label: 'Work', id: 'work', note: 'Weddings · events · shoots', img: 'work/sample-wedding-1.webp' },
+  { no: '02', label: 'Work', id: 'work', note: 'Weddings, events and shoots', img: 'work/sample-wedding-1.webp' },
   { no: '03', label: 'Aerial', id: 'aerial', note: 'Sri Lanka from above', img: 'work/aerial-01.webp' },
-  { no: '04', label: 'Media', id: 'media', note: 'Media Unit · promotions', img: 'media/media-01.webp' },
+  { no: '04', label: 'Media', id: 'media', note: 'Media Unit and promotions', img: 'media/media-01.webp' },
   { no: '05', label: 'The Lab', id: 'lab', note: 'University projects', img: 'lab/brand-mock-01.webp' },
   { no: '06', label: 'Services', id: 'services', note: 'Packages & booking', img: 'work/photoshoot-01.webp' },
   { no: '07', label: 'Contact', id: 'contact', note: "Let's talk", img: 'work/nature-01.webp' },
@@ -55,23 +55,23 @@ export default function MenuOverlay({ open, onClose, onStory }) {
 
   return (
     <div
-      className={`menu-overlay fixed inset-0 z-[72] overflow-y-auto bg-[#1a0e09] text-[#f4ecdf] ${open ? 'is-open' : 'pointer-events-none'}`}
+      className={`menu-overlay fixed inset-0 z-[72] overflow-y-auto bg-[#1a0e09] text-[#eee4d1] ${open ? 'is-open' : 'pointer-events-none'}`}
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
       aria-hidden={!open}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_85%_10%,rgba(176,83,42,.22),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_85%_10%,rgba(200,50,30,.16),transparent_70%)]" />
 
       <div className="relative flex min-h-full flex-col px-6 py-6 md:px-10 md:py-8">
         {/* top bar */}
         <div className="flex items-center justify-between">
-          <span className="font-display text-2xl italic">KR<span className="text-[#e08a5c]">.</span></span>
+          <span className="font-display text-2xl italic">KR<span className="text-[#e0543d]">.</span></span>
           <button
             onClick={onClose}
-            className="group flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-white/70 hover:text-white"
+            className="group flex items-center gap-3 label text-[12px] text-white/70 hover:text-white"
           >
-            CLOSE
+            Close
             <span className="grid h-14 w-14 place-items-center rounded-full ring-1 ring-white/20 transition group-hover:rotate-90 group-hover:ring-white/60">
               <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.6"><path d="M2 2l12 12M14 2L2 14" /></svg>
             </span>
@@ -90,12 +90,12 @@ export default function MenuOverlay({ open, onClose, onStory }) {
                     onFocus={() => setHover(i)}
                     className="group flex w-full items-baseline gap-4 py-3 text-left md:gap-6 md:py-[1.4vh]"
                   >
-                    <span className="w-6 font-mono text-[11px] text-white/40">{l.no}</span>
-                    <span className={`text-4xl font-extrabold tracking-[-0.03em] transition-all duration-500 md:text-[clamp(2.5rem,6.2vh,3.75rem)] ${hover === i ? 'md:translate-x-3' : ''} group-hover:text-[#e08a5c]`}>
+                    <span className="w-6 label text-[12px] text-white/40">{l.no}</span>
+                    <span className={`text-4xl font-extrabold tracking-[-0.03em] transition-all duration-500 md:text-[clamp(2.5rem,6.2vh,3.75rem)] ${hover === i ? 'md:translate-x-3' : ''} group-hover:text-[#e0543d]`}>
                       {l.label}
                     </span>
-                    <span className="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-white/40 transition group-hover:text-white/80 sm:inline">
-                      {l.note.toUpperCase()}
+                    <span className="ml-auto hidden label text-[12px] text-white/40 transition group-hover:text-white/80 sm:inline">
+                      {l.note}
                     </span>
                   </button>
                 </li>
@@ -114,13 +114,13 @@ export default function MenuOverlay({ open, onClose, onStory }) {
                   className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${hover === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0'}`}
                 />
               ))}
-              <div className="absolute inset-x-0 top-0 flex justify-between p-3 font-mono text-[10px] tracking-[0.2em] text-white/90">
-                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5212b]" /> PREVIEW</span>
+              <div className="absolute inset-x-0 top-0 flex justify-between p-3 label text-[12px] text-white/90">
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5212b]" /> Preview</span>
                 <span>{LINKS[hover].no}</span>
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                 <p className="font-display text-3xl italic">{LINKS[hover].label}</p>
-                <p className="font-mono text-[10px] tracking-[0.2em] text-white/70">{LINKS[hover].note.toUpperCase()}</p>
+                <p className="label text-[12px] text-white/70">{LINKS[hover].note}</p>
               </div>
             </div>
           </aside>
@@ -133,24 +133,24 @@ export default function MenuOverlay({ open, onClose, onStory }) {
               href={`https://wa.me/${WHATSAPP}`}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-[#25d366] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#0b2a17] transition hover:brightness-110"
+              className="rounded-full bg-[#25d366] px-5 py-2.5 label text-[12px] font-semibold text-[#0b2a17] transition hover:brightness-110"
             >
-              💬 WHATSAPP
+              💬 WhatsApp
             </a>
-            <a href={`mailto:${CONTACT.email}`} className="font-mono text-[11px] tracking-[0.15em] text-white/70 hover:text-white">
+            <a href={`mailto:${CONTACT.email}`} className="label text-[12px] text-white/70 hover:text-white">
               {CONTACT.email}
             </a>
           </div>
           <div className="flex flex-wrap gap-2">
             {CONTACT.socials.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noreferrer"
-                className="rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white/70 ring-1 ring-white/15 hover:text-white hover:ring-white/50">
-                {s.name.toUpperCase()} ↗
+                className="rounded-full px-3 py-1.5 label text-[12px] text-white/70 ring-1 ring-white/15 hover:text-white hover:ring-white/50">
+                {s.name} ↗
               </a>
             ))}
           </div>
           <p className="w-full font-mono text-[10px] tracking-[0.25em] text-white/40 md:w-auto">
-            MATALE, SRI LANKA · {time} LOCAL
+            It's {time} in Matale, Sri Lanka
           </p>
         </div>
       </div>

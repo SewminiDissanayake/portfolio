@@ -265,30 +265,27 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
               - { name: intro, label: Intro, widget: text }
           - name: aerial
             label: Drone section
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
               - { name: intro, label: Intro, widget: text }
           - name: media
             label: Media & promotions section
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
               - { name: unitIntro, label: Media Unit intro, widget: text }
               - { name: promoTitle, label: Promotions heading, widget: string }
-              - { name: promoItalic, label: Promotions heading — italic part, widget: string }
+              - { name: promoItalic, label: Promotions heading (second part), widget: string }
               - { name: promoIntro, label: Promotions intro, widget: text }
               - { name: brandsLabel, label: Brands strip label, widget: string }
               - { name: promoCta, label: Bottom question, widget: string }
@@ -298,9 +295,8 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
               - { name: intro, label: Intro, widget: text }
               - { name: nextTitle, label: “In progress” tile text, widget: string }
           - name: services
@@ -308,9 +304,8 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
               - { name: intro, label: Intro, widget: text }
               - { name: priceNote, label: Note under the price, widget: string }
           - name: contact
@@ -318,10 +313,10 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { name: eyebrow, label: Small label, widget: string }
+              - { name: eyebrow, label: Availability line, widget: string, hint: 'e.g. Available for bookings' }
               - { name: title, label: Heading, widget: string }
-              - { name: italic, label: Heading — italic part, widget: string }
-              - { name: titleEnd, label: Heading — last words, widget: string }
+              - { name: italic, label: Heading (second part), widget: string }
+              - { name: titleEnd, label: Heading (last words), widget: string }
               - { name: sentTitle, label: Form sent — title, widget: string }
               - { name: sentText, label: Form sent — text, widget: string }
               - { name: footerTagline, label: Footer tagline, widget: string }

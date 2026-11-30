@@ -42,12 +42,12 @@ export default function EventStory({ work, onClose, onNext }) {
   return (
     <div ref={scroller} className="lightbox-in fixed inset-0 z-[70] overflow-y-auto bg-[#120806] text-paper" role="dialog" aria-modal="true" aria-label={work.title}>
       {/* sticky top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-paper/10 bg-[#120806]/90 px-6 py-4 font-mono text-[11px] tracking-[0.25em] backdrop-blur md:px-12">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-paper/10 bg-[#120806]/90 px-6 py-4 label text-[12px] backdrop-blur md:px-12">
         <span className="text-paper/60">
-          <span className="text-accent">●</span> {work.category.toUpperCase()} · {photos.length} PHOTOS{work.video ? ' · FILM' : ''}
+          {work.category}, {photos.length} photos{work.video ? ' and a film' : ''}
         </span>
         <button onClick={onClose} className="rounded-full border border-paper/30 px-4 py-2 hover:border-accent hover:text-accent">
-          CLOSE ✕
+          Close ✕
         </button>
       </div>
 
@@ -57,7 +57,7 @@ export default function EventStory({ work, onClose, onNext }) {
       {/* film (YouTube or mp4) */}
       {work.video && (
         <div className="px-4 pb-16 md:px-12">
-          <p className="mb-4 font-mono text-[11px] tracking-[0.3em] text-accent">▶ THE FILM</p>
+          <p className="mb-4 label text-[12px] text-accent">▶ The film</p>
           <div className="aspect-video w-full overflow-hidden bg-black">
             {yt ? (
               <iframe src={yt} title={`${work.title} — film`} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
@@ -71,8 +71,8 @@ export default function EventStory({ work, onClose, onNext }) {
       {/* next event */}
       <button onClick={onNext} className="group flex w-full items-center justify-between border-t border-paper/10 px-6 py-12 text-left md:px-12 md:py-16">
         <span>
-          <span className="block font-mono text-[10px] tracking-[0.3em] text-paper/50">NEXT STORY</span>
-          <span className="mt-2 block text-3xl font-extrabold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-5xl">Keep watching →</span>
+          <span className="block label text-[12px] text-paper/50">Next story</span>
+          <span className="mt-2 block text-3xl font-extrabold tracking-[-0.03em] transition-colors group-hover:text-accent md:text-5xl">Keep watching</span>
         </span>
       </button>
 

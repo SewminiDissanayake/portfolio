@@ -50,7 +50,7 @@ export function AudioMeters() {
           <div className="relative h-8 w-2 overflow-hidden rounded-[2px] bg-paper/10">
             <span className="vu absolute inset-x-0 bottom-0 rounded-[2px]" style={{ animationDelay: `${i * -0.37}s`, animationDuration: `${0.9 + i * 0.23}s` }} />
           </div>
-          <span className="font-mono text-[7px] text-paper/40">{ch}</span>
+          <span className="label text-[12px] text-paper/40">{ch}</span>
         </div>
       ))}
     </div>
@@ -68,12 +68,12 @@ export function CoverageReel({ items }) {
     <div className="mt-16">
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.3em] text-accent">COVERAGE LOG</p>
+          <p className="label text-[12px] text-accent">Coverage log</p>
           <h4 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">{PAGES.media.coverageTitle || 'Every big moment, on film.'}</h4>
         </div>
         <div className="flex gap-2">
           {[-1, 1].map((d) => (
-            <button key={d} onClick={() => by(d)} className="grid h-10 w-10 place-items-center rounded-full border border-paper/25 font-mono text-sm hover:border-accent hover:text-accent" aria-label={d < 0 ? 'Back' : 'Forward'}>
+            <button key={d} onClick={() => by(d)} className="grid h-10 w-10 place-items-center rounded-full border border-paper/25 label text-sm hover:border-accent hover:text-accent" aria-label={d < 0 ? 'Back' : 'Forward'}>
               {d < 0 ? '←' : '→'}
             </button>
           ))}
@@ -102,7 +102,7 @@ export function CoverageReel({ items }) {
                 <span className="absolute left-2 top-2 font-mono text-[8px] tracking-[0.2em] text-[#f0b35e]/90">{String(i + 1).padStart(2, '0')}A</span>
               </div>
               <figcaption className="mt-3 px-1">
-                <p className="font-mono text-[9px] tracking-[0.3em] text-paper/45">{String(c.date || '').toUpperCase()}</p>
+                <p className="label text-[12px] text-paper/45">{String(c.date || '')}</p>
                 <p className="mt-1 text-base font-bold leading-tight">{c.title}</p>
                 {c.note && <p className="mt-1 text-xs leading-snug text-paper/55">{c.note}</p>}
               </figcaption>
@@ -110,7 +110,7 @@ export function CoverageReel({ items }) {
           ))}
         </div>
       </div>
-      <p className="mt-3 font-mono text-[9px] tracking-[0.3em] text-paper/35">DRAG ↔ TO SCROLL THE REEL</p>
+      <p className="mt-3 label text-[12px] text-paper/35">Drag sideways to scroll the reel</p>
     </div>
   )
 }
@@ -132,13 +132,13 @@ export function FacebookFeed({ page, name }) {
   return (
     <div ref={ref} className="mt-16 grid items-center gap-10 md:grid-cols-12">
       <div className="md:col-span-5">
-        <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-accent">
+        <p className="flex items-center gap-2 label text-[12px] text-accent">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5484d]" /> LIVE FROM THE PAGE
         </p>
         <h4 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">Latest posts, straight from Facebook.</h4>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/60">This feed updates on its own — whatever goes up on the {name} page shows up here.</p>
-        <a href={page} target="_blank" rel="noreferrer" className="glow-hover mt-6 inline-block rounded-full bg-[#1877f2] px-6 py-3 font-mono text-[11px] tracking-[0.2em] text-white" style={{ '--glow': 'rgba(24,119,242,.6)' }}>
-          FOLLOW ON FACEBOOK ↗
+        <a href={page} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-full bg-[#1877f2] px-6 py-3 label text-[12px] text-white">
+          Follow on Facebook ↗
         </a>
       </div>
       <div className="md:col-span-7">
@@ -147,7 +147,7 @@ export function FacebookFeed({ page, name }) {
             {show ? (
               <iframe title={`${name} on Facebook`} src={src} width="100%" height="620" style={{ border: 'none', overflow: 'hidden' }} scrolling="no" allow="encrypted-media" loading="lazy" />
             ) : (
-              <div className="grid h-full place-items-center font-mono text-[10px] tracking-[0.3em] text-black/40">LOADING…</div>
+              <div className="grid h-full place-items-center label text-[12px] text-black/40">Loading…</div>
             )}
           </div>
         </div>

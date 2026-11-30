@@ -52,11 +52,8 @@ export default function Aerial() {
       <div className="relative grid gap-14 md:grid-cols-12 md:gap-10">
         {/* ── left: text, flight list, telemetry, preview */}
         <div className="md:col-span-5">
-          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-paper/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.aerial.eyebrow}
-          </p>
-          <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            {PAGES.aerial.title} <em className="font-display font-medium italic text-accent">{PAGES.aerial.italic}</em>
+          <h2 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+            {PAGES.aerial.title} {PAGES.aerial.italic}
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/60">
             {PAGES.aerial.intro}
@@ -68,11 +65,11 @@ export default function Aerial() {
               <li key={fl.id}>
                 <button
                   onClick={() => choose(i)}
-                  className={`flex w-full items-center justify-between gap-4 py-4 text-left font-mono text-[11px] tracking-[0.2em] transition-colors ${i === active ? 'text-accent' : 'text-paper/60 hover:text-paper'}`}
+                  className={`flex w-full items-center justify-between gap-4 py-4 text-left label text-[12px] transition-colors ${i === active ? 'text-accent' : 'text-paper/60 hover:text-paper'}`}
                 >
                   <span>
                     <span className="mr-3 text-paper/35">FL-{String(i + 1).padStart(2, '0')}</span>
-                    {fl.location.toUpperCase()}
+                    {fl.location}
                   </span>
                   <span className="text-paper/35">{fl.altitude ? `${fl.altitude} M` : ''} {i === active ? '◉' : '○'}</span>
                 </button>
@@ -96,12 +93,12 @@ export default function Aerial() {
             </div>
             <div className="flex items-center justify-between gap-4 p-4">
               <div>
-                <p className="font-mono text-[9px] tracking-[0.3em] text-accent">{f.location.toUpperCase()} · {f.year}</p>
+                <p className="label text-[12px] text-accent">{f.location}, {f.year}</p>
                 <h3 className="mt-1 text-xl font-extrabold tracking-[-0.02em]">{f.title}</h3>
               </div>
               <Magnetic strength={0.2}>
-                <button onClick={() => setStory(active)} className="whitespace-nowrap rounded-full bg-paper px-5 py-2.5 font-mono text-[10px] tracking-[0.2em] text-[#f1f4ea] hover:bg-accent">
-                  OPEN STORY →
+                <button onClick={() => setStory(active)} className="whitespace-nowrap rounded-full bg-paper px-5 py-2.5 label text-[12px] text-[#f1f4ea] hover:bg-accent">
+                  Open story
                 </button>
               </Magnetic>
             </div>
@@ -111,16 +108,16 @@ export default function Aerial() {
         {/* ── right: the map */}
         <div className="relative md:col-span-7">
           <IslandMap3D flights={FLIGHTS} active={active} onPick={choose} overview={overview} />
-          <div className="mt-3 flex justify-between font-mono text-[10px] tracking-[0.2em] text-paper/50">
-            <span>TAP A PIN TO FLY THERE</span>
-            <button onClick={() => { setAuto(false); setOverview(true) }} className="hover:text-accent">⤢ WHOLE ISLAND</button>
+          <div className="mt-3 flex justify-between label text-[12px] text-paper/50">
+            <span>Tap a pin to fly there</span>
+            <button onClick={() => { setAuto(false); setOverview(true) }} className="hover:text-accent">⤢ Whole island</button>
           </div>
 
           {/* telemetry strip under the map */}
           <div className="mt-6 grid grid-cols-3 gap-4 border-t border-paper/15 pt-4 font-mono text-[10px] tracking-[0.2em]">
-            <div><p className="text-paper/40">LAT</p><p className="mt-1">{fmt(f.gps[0], 'N', 'S')}</p></div>
-            <div><p className="text-paper/40">LNG</p><p className="mt-1">{fmt(f.gps[1], 'E', 'W')}</p></div>
-            <div><p className="text-paper/40">FLIGHTS</p><p className="mt-1">{String(FLIGHTS.length).padStart(2, '0')}</p></div>
+            <div><p className="text-paper/40">Lat</p><p className="mt-1">{fmt(f.gps[0], 'N', 'S')}</p></div>
+            <div><p className="text-paper/40">Lng</p><p className="mt-1">{fmt(f.gps[1], 'E', 'W')}</p></div>
+            <div><p className="text-paper/40">Flights</p><p className="mt-1">{String(FLIGHTS.length).padStart(2, '0')}</p></div>
           </div>
         </div>
       </div>

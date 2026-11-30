@@ -1,3 +1,4 @@
+import Mark from './Mark'
 import { useEffect, useRef, useState } from 'react'
 import { PAGES } from '../data/pages'
 import { CATEGORIES, WORKS } from '../data/works'
@@ -42,18 +43,15 @@ function WorkCard({ work, index, onOpen }) {
   }
 
   return (
-    <article
-      ref={ref}
-      className={`mb-8 break-inside-avoid transition-all duration-1000 ease-out md:mb-10 ${
-        seen ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-      }`}
-      style={{ transitionDelay: `${(index % 2) * 120}ms` }}
-    >
+    <article ref={ref} className="mb-10 break-inside-avoid md:mb-12">
+      <div className="group relative">
+      {/* hover / focus: circled in grease pencil, like a pick on a contact sheet */}
+      <Mark hover className="-left-4 -top-5 z-10 h-[calc(100%_+_2.5rem)] w-[calc(100%_+_2rem)]" width={3.5} />
       <button
         onClick={onOpen}
         onMouseEnter={play}
         onMouseLeave={stop}
-        className="card-glow group relative block w-full overflow-hidden rounded-sm text-left"
+        className="group relative block w-full overflow-hidden rounded-sm text-left focus-visible:outline-none"
         aria-label={`Open ${work.title}`}
       >
         <img
@@ -75,22 +73,22 @@ function WorkCard({ work, index, onOpen }) {
         )}
         {/* hover overlay */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140906]/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <span className="pointer-events-none absolute right-5 top-5 grid h-14 w-14 scale-75 place-items-center rounded-full bg-paper font-mono text-[10px] tracking-[0.15em] text-fg opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
-          {work.preview ? '▶' : 'OPEN'}
+        <span className="pointer-events-none absolute right-5 top-5 grid h-14 w-14 scale-75 place-items-center rounded-full bg-paper text-[12px] font-medium text-fg opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
+          {work.preview ? '▶' : 'Open'}
         </span>
       </button>
+      </div>
 
       {/* caption */}
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.3em] text-accent">
-            {String(index + 1).padStart(2, '0')} — {work.category.toUpperCase()}
+          <h3 className="text-2xl font-extrabold tracking-[-0.03em]">{work.title}</h3>
+          <p className="mt-1 text-[13px] text-fg/60">
+            {work.category} in {work.location}, {work.year}
           </p>
-          <h3 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em]">{work.title}</h3>
         </div>
-        <p className="shrink-0 font-mono text-[10px] tracking-[0.2em] text-fg/50">
-          {work.location.toUpperCase()} · {work.year}
-          <span className="mt-1 block text-right text-fg/35">{work.photos?.length || 1} PHOTOS{work.video ? ' · FILM' : ''}</span>
+        <p className="shrink-0 text-right text-[12px] text-fg/45">
+          {work.photos?.length || 1} photos{work.video ? ' and a film' : ''}
         </p>
       </div>
     </article>
@@ -110,11 +108,8 @@ export default function Work() {
       {/* header */}
       <div className="mb-6 grid gap-8 md:mb-4 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-fg/70">
-            <span className="h-2 w-2 rounded-full bg-accent" /> {PAGES.work.eyebrow}
-          </p>
-          <h2 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            {PAGES.work.title} <em className="font-display font-medium italic text-accent">{PAGES.work.italic}</em>
+          <h2 className="text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+            {PAGES.work.title} {PAGES.work.italic}
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-fg/65 md:text-right">
@@ -137,12 +132,12 @@ export default function Work() {
       <div ref={gridRef} className="mb-10 mt-6 flex scroll-mt-8 flex-wrap items-end justify-between gap-4 border-b border-fg/15 pb-5 md:mb-14">
         <h3 className="text-3xl font-extrabold tracking-[-0.03em] md:text-5xl">
           {filter === 'All' ? 'All stories' : filter}
-          <span className="ml-3 font-mono text-sm font-normal tracking-[0.2em] text-accent">{String(shown.length).padStart(2, '0')}</span>
+          <span className="ml-3 text-base font-normal tracking-normal text-fg/50">{shown.length}</span>
         </h3>
         {filter !== 'All' && (
           <Magnetic strength={0.2}>
-            <button onClick={() => setFilter('All')} className="rounded-full border border-fg/25 px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] text-fg/70 hover:border-fg hover:text-fg">
-              ← SHOW ALL
+            <button onClick={() => setFilter('All')} className="rounded-full border border-fg/25 px-5 py-2.5 label text-[12px] text-fg/70 hover:border-fg hover:text-fg">
+              ← Show all
             </button>
           </Magnetic>
         )}

@@ -11,7 +11,7 @@ export default function FilmStrip() {
         {[0, 1].map((copy) => (
           <div key={copy} className="flex items-center" aria-hidden={copy === 1}>
             {row.map((item, i) => (
-              <span key={`${copy}-${i}`} className="flex items-center gap-10 px-10 font-mono text-[10px] tracking-[0.4em] text-fg/50">
+              <span key={`${copy}-${i}`} className="flex items-center gap-10 px-10 label text-[12px] text-fg/50">
                 {item}
                 <span className="h-1 w-1 rounded-full bg-accent/60" />
               </span>
