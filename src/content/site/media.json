@@ -4,7 +4,7 @@
     "school": "Buddhist College, Matale",
     "role": "Photography & Videography",
     "years": "2022 — 2026",
-    "page": "https://facebook.com/",
+    "page": "https://www.facebook.com/share/1FS4UK2XQ4/",
     "stats": [
       {
         "label": "Followers",
@@ -15,17 +15,20 @@
       {
         "label": "Monthly reach",
         "value": 1200000,
-        "suffix": "+"
+        "suffix": "+",
+        "live": false
       },
       {
         "label": "Events covered",
         "value": 150,
-        "suffix": "+"
+        "suffix": "+",
+        "live": false
       },
       {
         "label": "Videos produced",
         "value": 320,
-        "suffix": ""
+        "suffix": "",
+        "live": false
       }
     ],
     "award": {
@@ -35,38 +38,6 @@
       "photo": "/media/award.webp",
       "note": "The page Kulara shoots and edits for was named the most popular Facebook page of the year — a win built on hundreds of photos, videos and live moments."
     },
-    "clips": [
-      {
-        "title": "Annual Sports Meet",
-        "image": "/media/media-01.webp",
-        "video": null
-      },
-      {
-        "title": "Prize Giving 2026",
-        "image": "/media/media-02.webp",
-        "video": null
-      },
-      {
-        "title": "Vesak Celebration",
-        "image": "/media/media-03.webp",
-        "video": null
-      },
-      {
-        "title": "Annual Concert",
-        "image": "/media/media-04.webp",
-        "video": null
-      },
-      {
-        "title": "Western Band Display",
-        "image": "/media/media-05.webp",
-        "video": null
-      },
-      {
-        "title": "Principal Interview",
-        "image": "/media/media-06.webp",
-        "video": null
-      }
-    ],
     "coverage": [
       {
         "date": "Jan 2026",
@@ -103,6 +74,38 @@
         "title": "Thrimalee Awards Night",
         "image": "/media/award.webp",
         "note": "The night the page won."
+      }
+    ],
+    "clips": [
+      {
+        "title": "Annual Sports Meet",
+        "image": "/media/media-01.webp",
+        "video": null
+      },
+      {
+        "title": "Prize Giving 2026",
+        "image": "/media/media-02.webp",
+        "video": null
+      },
+      {
+        "title": "Vesak Celebration",
+        "image": "/media/media-03.webp",
+        "video": null
+      },
+      {
+        "title": "Annual Concert",
+        "image": "/media/media-04.webp",
+        "video": null
+      },
+      {
+        "title": "Western Band Display",
+        "image": "/media/media-05.webp",
+        "video": null
+      },
+      {
+        "title": "Principal Interview",
+        "image": "/media/media-06.webp",
+        "video": null
       }
     ]
   },
