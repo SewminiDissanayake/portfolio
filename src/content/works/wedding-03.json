@@ -1,17 +1,23 @@
 {
-  "order": 9,
-  "title": "A Homecoming",
+  "title": "Engagement",
   "category": "Weddings",
-  "location": "Kurunegala",
+  "location": "Ukuwela",
   "year": 2024,
-  "role": "Wedding film",
-  "image": "/work/sample-wedding-4.webp",
-  "layout": "film",
-  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "role": "Photography",
+  "image": "/uploads/34238.jpg",
   "photos": [
-    "/work/sample-wedding-1.webp",
-    "/work/sample-wedding-2.webp",
-    "/work/sample-wedding-3.webp",
-    "/work/sample-wedding-4.webp"
-  ]
+    "/uploads/34237.jpg",
+    "/uploads/34246.jpg",
+    "/uploads/34240.jpg",
+    "/uploads/34242.jpg"
+  ],
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "text": [],
+  "layout": "album",
+  "video": "",
+  "preview": "",
+  "lat": null,
+  "lng": null,
+  "altitude": null,
+  "order": 9
 }
