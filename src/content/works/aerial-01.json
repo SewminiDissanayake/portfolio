@@ -1,13 +1,12 @@
 {
-  "order": 3,
-  "title": "Above the Hills",
   "category": "Aerial",
-  "location": "Knuckles Range",
-  "year": 2025,
-  "role": "Drone pilot & edit",
-  "altitude": 120,
+  "title": "Above the Hills",
+  "location": "Matale",
   "image": "/work/aerial-01.webp",
-  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "altitude": 120,
+  "year": 2026,
+  "video": "",
+  "preview": "",
   "photos": [
     "/work/aerial-01-01.webp",
     "/work/aerial-01-02.webp",
@@ -15,6 +14,11 @@
     "/work/aerial-01-04.webp",
     "/work/aerial-01-05.webp"
   ],
+  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "text": [],
+  "role": "Drone pilot & edit",
+  "layout": "",
   "lat": 7.45,
-  "lng": 80.78
+  "lng": 80.78,
+  "order": 3
 }
