@@ -1,10 +1,12 @@
 {
-  "title": "Serugala- Statue of Lord Buddha - Aluviharaya",
   "category": "Aerial",
-  "location": "Aluviharaya",
-  "year": 2026,
-  "role": "Drone pilot",
+  "title": "Serugala- Statue of Lord Buddha - Aluviharaya",
+  "location": "Aluviharaya , Matale",
   "image": "/uploads/2588.webp",
+  "altitude": 90,
+  "year": 2026,
+  "video": "",
+  "preview": "",
   "photos": [
     "/uploads/2587.webp",
     "/uploads/2593.webp",
@@ -14,11 +16,9 @@
   ],
   "story": "The Serugala Buddha Statue is a large golden-hued seated Buddha statue perched atop a rocky outcrop on Serugala Mountain, overlooking Matale and the historic Aluvihare Rock Cave Temple",
   "text": [],
+  "role": "Drone pilot",
   "layout": "",
-  "video": "",
-  "preview": "",
   "lat": 5.9483,
   "lng": 80.4565,
-  "altitude": 90,
   "order": 7
 }
