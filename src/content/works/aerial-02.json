@@ -1,20 +1,24 @@
 {
-  "order": 7,
-  "title": "Coastline",
+  "title": "Serugala- Statue of Lord Buddha - Aluviharaya",
   "category": "Aerial",
-  "location": "Mirissa",
-  "year": 2025,
+  "location": "Aluviharaya",
+  "year": 2026,
   "role": "Drone pilot",
-  "altitude": 90,
-  "image": "/work/aerial-02.webp",
-  "story": "Placeholder story — replace with a few words about this event: who it was for, the mood, and what Kulara did.",
+  "image": "/uploads/2588.webp",
   "photos": [
-    "/work/aerial-02-01.webp",
-    "/work/aerial-02-02.webp",
-    "/work/aerial-02-03.webp",
+    "/uploads/2587.webp",
+    "/uploads/2593.webp",
+    "/uploads/2591.webp",
     "/work/aerial-02-04.webp",
     "/work/aerial-02-05.webp"
   ],
+  "story": "The Serugala Buddha Statue is a large golden-hued seated Buddha statue perched atop a rocky outcrop on Serugala Mountain, overlooking Matale and the historic Aluvihare Rock Cave Temple",
+  "text": [],
+  "layout": "",
+  "video": "",
+  "preview": "",
   "lat": 5.9483,
-  "lng": 80.4565
+  "lng": 80.4565,
+  "altitude": 90,
+  "order": 7
 }
