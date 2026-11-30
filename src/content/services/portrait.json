@@ -1,9 +1,8 @@
 {
-  "order": 6,
   "name": "Photoshoots",
   "tagline": "Portraits, graduation, personal brand.",
   "image": "/work/photoshoot-01.webp",
-  "price": 12000,
+  "price": 15000,
   "hours": "1–2 hours",
   "delivery": "1 week",
   "includes": [
@@ -20,5 +19,6 @@
       "name": "Behind-the-scenes reel",
       "price": 5000
     }
-  ]
+  ],
+  "order": 6
 }
